@@ -56,8 +56,9 @@ msgstr "您可以在项目根目录下运行以下命令，将 `messaging-kafka`
 msgid "This will add the following to your build file:"
 msgstr "这将在您的构建文件中添加以下内容："
 
+#, fuzzy
 msgid "The extension includes `kafka-clients` version {kafka-version} as a transitive dependency and is compatible with Kafka brokers version 2.x and above."
-msgstr ""
+msgstr "该扩展将 `kafka-clients` 版本 {kafka-version} 作为传递依赖项，并与 2.x 及以上版本的 Kafka 代理兼容。"
 
 #, fuzzy
 msgid "Configuring SmallRye Kafka Connector"
@@ -65,7 +66,7 @@ msgstr "配置 SmallRye Kafka 连接器"
 
 #, fuzzy
 msgid "Because SmallRye Reactive Messaging framework supports different messaging backends like Apache Kafka, AMQP, Apache Camel, JMS, MQTT, etc., it employs a generic vocabulary:"
-msgstr "由于 SmallRye 响应式消息传递框架支持 Apache Kafka、AMQP、Apache Camel、JMS、MQTT 等不同的消息传递后端，因此它采用了一套通用术语："
+msgstr "由于 SmallRye 响应式消息传递框架支持多种消息传递后端（如 Apache Kafka、AMQP、Apache Camel、JMS、MQTT 等），因此它采用了一套通用术语："
 
 msgid "Applications send and receive *messages*. A message wraps a _payload_ and can be extended with some _metadata_. With the Kafka connector, a _message_ corresponds to a Kafka _record_."
 msgstr "应用程序发送和接收 *messages* 。一条消息包含一个 _payload_ ，并可以用一些 _metadata_ 进行扩展。通过Kafka connector，一条 _message_ 对应于一条Kafka _record_。"
@@ -168,8 +169,9 @@ msgid ""
 "For this, you need to use the `@Blocking` annotation indicating that the processing is _blocking_ and should not be run on the caller thread."
 msgstr "Reactive Messaging会在一个I/O线程中调用您的方法。关于这个话题的更多细节，请看  xref:quarkus-reactive-architecture.adoc[Quarkus Reactive Architecture documentation]  。但是您可能需要经常将Reactive Messaging 与阻塞式处理相结合使用，比如与数据库通信。为此，您需要使用 `@Blocking` 注解来表该明处理是 _阻塞的_ ，并且不在调用者线程中运行。"
 
+#, fuzzy
 msgid "For example, the following code illustrates how you can store incoming payloads to a database using Hibernate with Panache:"
-msgstr ""
+msgstr "例如，以下代码演示了如何使用 Hibernate 和 Panache 将传入的有效载荷存储到数据库中："
 
 #, fuzzy
 msgid "The complete example is available in the `kafka-panache-quickstart` link:{quickstarts-tree-url}/kafka-panache-quickstart[directory]."
@@ -268,7 +270,7 @@ msgid ""
 "The connector will be marked as unhealthy if no processing state is persisted to the state store in `checkpoint.unsynced-state-max-age.ms` (default: 10000).\n"
 "If `checkpoint.unsynced-state-max-age.ms` is set to less than or equal to 0, it does not perform any health check verification.\n"
 "For more information, see <<stateful-processing-checkpointing>>"
-msgstr "`检查点` 允许将消费者偏移量持久化到 *状态存储中* ，而非将其提交回 Kafka 代理。通过使用 `CheckpointMetadata` API，消费者代码可以将 _处理状态_ （包含记录偏移量）持久化，以标记消费者的处理进度。 当处理从先前持久化的偏移量继续时，系统会将 Kafka 消费者定位到该偏移量，并恢复持久化的状态，从而从中断处继续进行有状态处理。 检查点策略会在本地保存与最新偏移量相关的处理状态，并定期将其持久化到状态存储中（周期由 `auto.commit.interval.ms` 指定，默认值为 5000）。 如果在 `checkpoint.unsynced-state-max-age.ms` （默认：10000）的时间内未将任何处理状态持久化到状态存储中，连接器将被标记为“不健康”。 如果 `checkpoint.unsynced-state-max-age.ms` 设置为小于或等于 0，则不会执行任何健康检查验证。有关更多信息，请参阅 <<stateful-processing-checkpointing>>"
+msgstr "`检查点` 允许将消费者偏移量持久化到 *状态存储中* ，而不是将其提交回 Kafka 代理。通过使用 `CheckpointMetadata` API，消费者代码可以将 _处理状态_ （包含记录偏移量）持久化，以标记消费者的处理进度。 当处理从先前持久化的偏移量继续时，系统会将 Kafka 消费者定位到该偏移量，并恢复持久化的状态，从而从中断处继续进行有状态处理。 检查点策略会在本地保存与最新偏移量相关的处理状态，并定期将其持久化到状态存储中（周期由 `auto.commit.interval.ms` 指定，默认值为 5000）。 如果在 `checkpoint.unsynced-state-max-age.ms` （默认值：10000）的时间内未将任何处理状态持久化到状态存储中，则连接器将被标记为“不健康”。 如果 `checkpoint.unsynced-state-max-age.ms` 设置为小于或等于 0，则不会执行任何健康检查验证。有关更多信息，请参阅 <<stateful-processing-checkpointing>>"
 
 #, fuzzy
 msgid ""
@@ -277,7 +279,7 @@ msgid ""
 "message will always be committed, even if older messages have not finished being processed. In case of an incident such as a crash, processing would restart after the last commit, leading\n"
 "to older messages never being successfully and fully processed, which would appear as message loss.\n"
 "This strategy should not be used in high load environment, as offset commit is expensive. However, it reduces the risk of duplicates."
-msgstr "`“最新` 提交”策略会在关联消息被确认后立即提交Kafka消费者收到的记录偏移量（如果该偏移量大于之前已提交的偏移量）。如果通道在处理消息时未执行任何异步处理，则该策略可提供“至少一次”的投递保证。 具体来说，即使较早的消息尚未处理完毕，系统也会始终提交最近一条已确认消息的偏移量。 如果发生崩溃等故障，处理将在最后一次提交后重新开始，导致较早的消息无法成功且完全地被处理，这会表现为消息丢失。由于偏移量提交的开销较大，因此不应在高负载环境中使用此策略。不过，它能降低消息重复的风险。"
+msgstr "`“最新` 提交”策略会在关联消息被确认后立即提交Kafka消费者收到的记录偏移量（如果该偏移量大于之前已提交的偏移量）。如果通道在处理消息时未执行任何异步处理，则该策略可提供“至少一次”的投递保证。 具体来说，即使较早的消息尚未处理完毕，最近一条已确认消息的偏移量也会始终被提交。 如果发生崩溃等故障，处理将在最后一次提交后重新开始，导致较早的消息永远无法成功且完全地被处理，这会表现为消息丢失。由于偏移量提交的开销较大，因此不应在高负载环境中使用此策略。不过，它能降低消息重复的风险。"
 
 msgid ""
 "`ignore` performs no commit. This strategy is the default strategy when the consumer is explicitly configured with `enable.auto.commit` to true.\n"
@@ -314,8 +316,9 @@ msgstr "如果从 Kafka 记录中生成的消息出现故障，则会应用故�
 msgid "`fail`: fail the application, no more records will be processed (default strategy). The offset of the record that has not been processed correctly is not committed."
 msgstr "`fail` ：直接使程序失败，不再处理更多的记录(默认策略)。未被正确处理的记录的偏移量不会被提交。"
 
+#, fuzzy
 msgid "`ignore`: the failure is logged, but the processing continues. The offset of the record that has not been processed correctly is committed."
-msgstr ""
+msgstr "`忽略` ：系统会记录该错误，但处理仍将继续。未正确处理的记录的偏移量将被提交。"
 
 msgid "`dead-letter-queue`: the offset of the record that has not been processed correctly is committed, but the record is written to a Kafka dead letter topic."
 msgstr "`dead-letter-queue` ：未被正确处理的记录的偏移量会被提交，但该记录会被写入Kafka的dead letter topic。"
@@ -411,13 +414,14 @@ msgstr "如果将 ` `fail-on-deserialization-failure` ` 属性设置为 ``false`
 msgid "Consumer Groups"
 msgstr "消费者组(Consumer Groups)"
 
+#, fuzzy
 msgid ""
 "In Kafka, a consumer group is a set of consumers which cooperate to consume data from a topic.\n"
 "A topic is divided into a set of partitions.\n"
 "The partitions of a topic are assigned among the consumers in the group, effectively allowing to scale consumption throughput.\n"
 "Note that each partition is assigned to a single consumer from a group.\n"
 "However, a consumer can be assigned multiple partitions if the number of partitions is greater than the number of consumers in the group."
-msgstr ""
+msgstr "在 Kafka 中，消费者组是一组协同从主题中消费数据的消费者。 一个主题被划分为一组分区。主题的分区会在组内的消费者之间进行分配，从而有效地实现了消费吞吐量的扩展。请注意，每个分区都会分配给组内的一名消费者。但是，如果分区数量多于组内消费者数量，则一名消费者可以被分配多个分区。"
 
 msgid "Let's explore briefly different producer/consumer patterns and how to implement them using Quarkus:"
 msgstr "让我们简单展示一下不同的生产者/消费者模式以及如何使用Quarkus来实现它们："
@@ -434,11 +438,12 @@ msgstr "这是一个应用程序订阅Kafka topic的默认方式：每个Kafka C
 msgid "*Multiple consumer threads inside a consumer group*"
 msgstr "*一个消费者组内使用多个消费者线程* "
 
+#, fuzzy
 msgid ""
 "For a given application instance, the number of consumers inside the consumer group can be configured using `mp.messaging.incoming.$channel.concurrency` property.\n"
 "The partitions of the subscribed topic will be divided among the consumer threads.\n"
 "Note that if the `concurrency` value exceeds the number of partitions of the topic, some consumer threads won't be assigned any partitions."
-msgstr ""
+msgstr "对于给定的应用程序实例，可以通过配置 `mp.messaging.incoming.$channel.concurrency` 属性来设置消费者组内的消费者数量。订阅主题的分区将分配给各个消费者线程。 请注意，如果 `并发` 值超过主题的分区数，则部分消费者线程将不会被分配任何分区。"
 
 msgid "Deprecation"
 msgstr "弃用"
@@ -461,24 +466,26 @@ msgstr "与前面的例子类似，一个应用程序的多个实例可以订阅
 msgid "*Pub/Sub: Multiple consumer groups subscribed to a topic*"
 msgstr "*发布/订阅：多个消费者群体订阅同一个topic* "
 
+#, fuzzy
 msgid ""
 "Lastly different applications can subscribe independently to the same topics using different *consumer group ids*.\n"
 "For example, messages published to a topic called _orders_ can be consumed independently on two consumer applications, one with `mp.messaging.incoming.orders.group.id=invoicing` and second with `mp.messaging.incoming.orders.group.id=shipping`.\n"
 "Different consumer groups can thus scale independently according to the message consumption requirements."
-msgstr ""
+msgstr "最后，不同的应用程序可以使用不同的 *消费者组 ID* 独立订阅同一主题。例如，发布到名为 _orders 的_ 主题上的消息可以在两个消费者应用程序上独立消费：一个应用程序的 `mp.messaging.incoming.orders.group.id 设置为 invoicing` ，另一个应用程序的 `mp.messaging.incoming.orders.group.id 设置为 shipping` 。 因此，不同的消费者组可以根据消息消费需求独立进行扩展。"
 
+#, fuzzy
 msgid ""
 "A common business requirement is to consume and process Kafka records in order.\n"
 "The Kafka broker preserves order of records inside a partition and not inside a topic.\n"
 "Therefore, it is important to think about how records are partitioned inside a topic.\n"
 "The default partitioner uses record key hash to compute the partition for a record, or when the key is not defined, chooses a partition randomly per batch of records."
-msgstr ""
+msgstr "一个常见的业务需求是按顺序消费和处理 Kafka 记录。Kafka 代理会在分区内部保持记录的顺序，但不会在主题内部保持顺序。 因此，考虑记录在主题内部如何进行分区非常重要。默认分区器会使用记录键的哈希值来计算记录所属的分区；如果未定义键，则会按记录批次随机选择一个分区。"
 
 #, fuzzy
 msgid ""
 "During normal operation, a Kafka consumer preserves the order of records inside each partition assigned to it.\n"
 "SmallRye Reactive Messaging keeps this order for processing, unless `@Blocking(ordered = false)` is used (see <<blocking-processing>>)."
-msgstr "在正常运行期间，Kafka 消费者会保留其所分配的每个分区中记录的顺序。SmallRye Reactive Messaging 在处理时会保持该顺序，除非使用了 `@Blocking(ordered = false)` 注解（参见 <<blocking-processing>> ）。"
+msgstr "在正常运行期间，Kafka 消费者会保留分配给其的每个分区中记录的顺序。SmallRye Reactive Messaging 在处理时会保持该顺序，除非使用了 `@Blocking(ordered = false)` 注解（参见 <<blocking-processing>> ）。"
 
 #, fuzzy
 msgid "When using `@Blocking(ordered = false)`, you can still enforce ordering guarantees with the `ordered` channel attribute:"
@@ -498,13 +505,14 @@ msgstr "请注意，由于消费者之间的再平衡(rebalances)，Kafka消费�
 msgid "Consumer Rebalance Listener"
 msgstr "消费者再平衡监听器(Consumer Rebalance Listener)"
 
+#, fuzzy
 msgid ""
 "Inside a consumer group, as new group members arrive and old members leave, the partitions are re-assigned so that each member receives a proportional share of the partitions.\n"
 "This is known as rebalancing the group.\n"
 "To handle offset commit and assigned partitions yourself, you can provide a consumer rebalance listener.\n"
 "To achieve this, implement the `io.smallrye.reactive.messaging.kafka.KafkaConsumerRebalanceListener` interface and expose it as a CDI bean with the `@Identifier` qualifier.\n"
 "A common use case is to store offset in a separate data store to implement exactly-once semantic, or starting the processing at a specific offset."
-msgstr ""
+msgstr "在消费者组内部，随着新成员加入和旧成员退出，分区会重新分配，以确保每个成员获得比例相当的分区份额。这被称为组的重平衡。 若要自行处理偏移量提交和分区分配，您可以提供一个消费者重新平衡监听器。为此，请实现 `io.smallrye.reactive.messaging.kafka.KafkaConsumerRebalanceListener` 接口，并使用 `@Identifier` 修饰符将其作为 CDI Bean 公开。 一个常见的用例是将偏移量存储在单独的数据存储中，以实现“仅一次”语义，或者从特定偏移量开始处理。"
 
 msgid ""
 "The listener is invoked every time the consumer topic/partition assignment changes.\n"
@@ -574,13 +582,14 @@ msgstr "您可以使用生成的UUID作为消费者组id，如下所示："
 msgid "Manual topic-partition assignment"
 msgstr "手动主题-分区分配"
 
+#, fuzzy
 msgid ""
 "The `assign-seek` channel attribute allows manually assigning topic-partitions to a Kafka incoming channel,\n"
 "and optionally seek to a specified offset in the partition to start consuming records.\n"
 "If `assign-seek` is used, the consumer will not be dynamically subscribed to topics,\n"
 "but instead will statically assign the described partitions.\n"
 "In manual topic-partition assignment, rebalancing doesn't happen and therefore rebalance listeners are never called."
-msgstr ""
+msgstr "`“assign-seek”` 通道属性允许手动将主题分区分配给 Kafka 传入通道，并可选地跳转到分区中的指定偏移量以开始消费记录。如果使用了 `“assign-seek` ”，消费者将不会动态订阅主题，而是静态分配所述的分区。 在手动主题-分区分配中，不会发生重新平衡，因此重新平衡监听器永远不会被调用。"
 
 #, fuzzy
 msgid "The attribute takes a list of triplets separated by commas: `<topic>:<partition>:<offset>`."
@@ -1005,12 +1014,13 @@ msgid ""
 "The number of in-flight messages is configured using the `max-inflight-messages` attribute and defaults to 1024."
 msgstr "Kafka的出站connector负责处理背压，并且会监测等待写入Kafka broker中的in-flight的消息数量。in-flight的消息的数量是通过 `max-inflight-messages` 配置的，默认为1024。"
 
+#, fuzzy
 msgid ""
 "The connector only sends that amount of messages concurrently.\n"
 "No other messages will be sent until at least one in-flight message gets acknowledged by the broker.\n"
 "Then, the connector writes a new message to Kafka when one of the broker’s in-flight messages gets acknowledged.\n"
 "Be sure to configure Kafka’s `batch.size` and `linger.ms` accordingly."
-msgstr ""
+msgstr "该连接器仅会并发发送该数量的消息。在至少有一条“传输中”的消息被消息代理确认之前，不会发送其他消息。随后，当消息代理确认其中一条“传输中”的消息时，连接器会向 Kafka 写入一条新消息。请务必相应地配置 Kafka 的 `batch.size` 和 `linger.ms` 参数。"
 
 msgid ""
 "You can also remove the limit of in-flight messages by setting `max-inflight-messages` to `0`.\n"
@@ -1026,10 +1036,11 @@ msgid ""
 "In addition to this, SmallRye Reactive Messaging will retry individual messages on recoverable errors, depending on the `retries` and `delivery.timeout.ms` parameters."
 msgstr "当Kafka生产者收到来自服务器的错误时，如果它是一个暂时的、可恢复的错误，那么客户端将重试发送这批消息。这种行为是由 `retries` 和 `retry.backoff.ms` 参数控制的。除此之外，SmallRye Reactive Messaging还会在可恢复的错误中重试单个消息，这取决于 `retries` 和 `delivery.timeout.ms` 参数。"
 
+#, fuzzy
 msgid ""
 "Note that while having retries in a reliable system is a best practice, the `max.in.flight.requests.per.connection` parameter defaults to `5`, meaning that the order of the messages is not guaranteed.\n"
 "If the message order is a must for your use case, setting `max.in.flight.requests.per.connection` to `1` will make sure a single batch of messages is sent at a time, at the expense of limiting the throughput of the producer."
-msgstr ""
+msgstr "请注意，虽然在可靠系统中设置重试机制是一种最佳实践，但 `max.in.flight.requests.per.connection` 参数的默认值为 `5` ，这意味着无法保证消息的顺序。 如果您的用例必须保证消息顺序，将 ``max.in.flight.requests.per.connection` ` 设置为 `1` 可确保每次只发送一批消息，但代价是会限制发布者的吞吐量。"
 
 msgid "For applying retry mechanism on processing errors, see the section on <<retrying-processing>>."
 msgstr "关于如何对错误处理应用重试机制，请参见 link:#retrying-processing[[重试-处理]] 一节。"
@@ -1091,7 +1102,7 @@ msgid ""
 "In the previous example generated price will be broadcast to both outbound channels.\n"
 "The following example selectively sends messages to multiple outgoing channels using the `Targeted` container object,\n"
 "containing key as channel name and value as message payload."
-msgstr "在上一个示例中，生成的价格将广播到两个出站通道。在下面的示例中，通过使用 `“Targeted”` 容器对象，将消息有选择地发送至多个出站通道，其中键代表通道名称，值代表消息负载。"
+msgstr "在上一个示例中，生成的价格将广播到两个出站通道。以下示例利用 `Targeted` 容器对象，将消息有选择地发送至多个出站通道，其中键（key）代表通道名称，值（value）代表消息负载。"
 
 #, fuzzy
 msgid "Note that <<serialization-autodetection,the auto-detection for Kafka serializers>> doesn't work for signatures using the `Targeted`."
@@ -1209,7 +1220,7 @@ msgid ""
 "When the reply is received the returned `Uni` is completed with the record value.\n"
 "The request send operation generates a **correlation id** and sets a header (by default `REPLY_CORRELATION_ID`),\n"
 "which it expects to be sent back in the reply record."
-msgstr "该请求方法将记录发布到出站通道的配置目标主题，并轮询一个回复主题（默认情况下为带有 `-replies` 后缀的目标主题）以获取回复记录。收到回复后，返回的 `Uni` 将填充该记录的值。 请求发送操作会生成一个 *相关性 ID* 并设置一个标头（默认为 `REPLY_CORRELATION_ID` ），该 ID 预计将在回复记录中被发回。"
+msgstr "该请求方法将记录发布到出站通道的配置目标主题，并轮询一个回复主题（默认情况下为带有 `-replies` 后缀的目标主题）以获取回复记录。收到回复后，返回的 `Uni` 将填充该记录的值。 请求发送操作会生成一个 *相关性 ID* 并设置一个标头（默认为 `REPLY_CORRELATION_ID` ），该标头预计将在回复记录中被发回。"
 
 #, fuzzy
 msgid "The replier can be implemented using a Reactive Messaging processor (see <<processing-messages>>)."
@@ -1261,115 +1272,146 @@ msgid ""
 "This enables coupling a consumer with a transactional producer in a _consume-transform-produce_ pattern, also known as *exactly-once processing*."
 msgstr "Kafka 事务可以同时管理其中的消费端和生产端的消息偏移量。 这使得消费端能够以 _consume-transform-produce_ 模式与生产端耦合，也称为 *exactly-once 精确一次性处理*。"
 
+#, fuzzy
 msgid "Declarative Exactly-Once with <code>@ExactlyOnce</code>"
-msgstr ""
+msgstr "使用 <code>@ExactlyOnce</code> 实现声明式“仅执行一次”"
 
+#, fuzzy
 msgid ""
 "The simplest way to enable exactly-once processing is to annotate a processor method with `@ExactlyOnce`.\n"
 "The method must have both `@Incoming` and `@Outgoing` annotations, and both channels must be managed by the Kafka connector:"
-msgstr ""
+msgstr "启用“仅处理一次”功能的最简单方法是在处理器方法上添加 `@ExactlyOnce` 注解。该方法必须同时带有 `@Incoming` 和 `@Outgoing` 注解，且两个通道都必须由 Kafka 连接器管理："
 
+#, fuzzy
 msgid "Each incoming record is consumed and the result is produced within a single Kafka transaction, ensuring atomic consumption and production -- no duplicates and no message loss."
-msgstr ""
+msgstr "每个传入的记录都会在单个 Kafka 事务内完成消费并生成结果，从而确保消费和生成具有原子性——既不会出现重复，也不会丢失消息。"
 
+#, fuzzy
 msgid "The method can also return a `List` to produce multiple records per input:"
-msgstr ""
+msgstr "该方法还可以返回一个 `列表` ，以便针对每个输入生成多条记录："
 
+#, fuzzy
 msgid "Quarkus auto-configures the following Kafka properties when `@ExactlyOnce` is detected:"
-msgstr ""
+msgstr "当检测到 `@ExactlyOnce` 时，Quarkus 会自动配置以下 Kafka 属性："
 
+#, fuzzy
 msgid "Property"
-msgstr ""
+msgstr "属性"
 
+#, fuzzy
 msgid "Value"
-msgstr ""
+msgstr "值"
 
+#, fuzzy
 msgid "`transactional.id` (outgoing)"
-msgstr ""
+msgstr "`transactional.id` （发往）"
 
+#, fuzzy
 msgid "`${quarkus.application.name}-<channel-name>`"
-msgstr ""
+msgstr "`${quarkus.application.name}-<channel-name>`"
 
+#, fuzzy
 msgid "`enable.idempotence` (outgoing)"
-msgstr ""
+msgstr "`enable.idempotence` （已废弃）"
 
 msgid "`true`"
 msgstr "`true` "
 
+#, fuzzy
 msgid "`acks` (outgoing)"
-msgstr ""
+msgstr "`acks` （发出的）"
 
+#, fuzzy
 msgid "`all`"
-msgstr ""
+msgstr "`所有`"
 
+#, fuzzy
 msgid "`commit-strategy` (incoming)"
-msgstr ""
+msgstr "`提交策略` （传入）"
 
+#, fuzzy
 msgid "`ignore`"
-msgstr ""
+msgstr "`忽略`"
 
+#, fuzzy
 msgid "`isolation.level` (incoming)"
-msgstr ""
+msgstr "`隔离级别` （入站）"
 
+#, fuzzy
 msgid "`read_committed`"
-msgstr ""
+msgstr "`read_committed`"
 
+#, fuzzy
 msgid "These can be overridden in `application.properties` if needed."
-msgstr ""
+msgstr "如有需要，可在 `application.properties` 中覆盖这些设置。"
 
+#, fuzzy
 msgid ""
 "The method can also return reactive types (`Uni`, `CompletionStage`).\n"
 "In that case, the method runs non-blocking and the transaction commits when the returned `Uni` completes:"
-msgstr ""
+msgstr "该方法还可以返回响应式类型（ `Uni` 、 `CompletionStage` ）。在这种情况下，该方法以非阻塞方式运行，当返回的 `Uni` 完成时，事务才会提交："
 
+#, fuzzy
 msgid "`@ExactlyOnce` methods must use payload parameters (e.g., `Record<K, V>`, plain types), not `Message<?>`."
-msgstr ""
+msgstr "`@ExactlyOnce` 方法必须使用有效载荷参数（例如 `Record<K, V>` 、普通类型），而不能使用 `Message<?>` 。"
 
+#, fuzzy
 msgid "Combining with Database Transactions"
-msgstr ""
+msgstr "与数据库事务相结合"
 
+#, fuzzy
 msgid ""
 "`@ExactlyOnce` can be combined with database transactions.\n"
 "The database transaction runs inside the Kafka transaction: if the database commit fails, the Kafka transaction is rolled back too.\n"
 "If the database commit succeeds but the Kafka transaction fails, the database changes persist but the message will be reprocessed.\n"
 "So you need to design your consumer to be idempotent to handle this case.\n"
 "For stronger guarantees, consider using the transactional outbox pattern."
-msgstr ""
+msgstr "`@ExactlyOnce` 可以与数据库事务结合使用。数据库事务在 Kafka 事务内部运行：如果数据库提交失败，Kafka 事务也会回滚。如果数据库提交成功但 Kafka 事务失败，数据库中的更改将保留，但消息会被重新处理。 因此，您需要设计一个具有幂等性的消费者来处理这种情况。若需更强的保证，请考虑使用事务性发件箱模式。"
 
+#, fuzzy
 msgid "For **Hibernate ORM** (blocking), use `@Transactional`:"
-msgstr ""
+msgstr "对于 *Hibernate ORM* （阻塞模式），请使用 `@Transactional` ："
 
+#, fuzzy
 msgid "For **Hibernate Reactive**, use `@Transactional` or `@WithTransaction` with a reactive return type:"
-msgstr ""
+msgstr "对于 *Hibernate Reactive* ，请使用 `@Transactional` 或 `@WithTransaction` ，并指定一个响应式返回类型："
 
+#, fuzzy
 msgid "Error Handling"
-msgstr ""
+msgstr "错误处理"
 
+#, fuzzy
 msgid ""
 "When an `@ExactlyOnce` method throws an exception, the Kafka transaction is aborted and the consumer offset is reset to the last committed position.\n"
 "The message will be retried automatically on the next poll.\n"
 "If the method is also annotated with `@Transactional`, the database transaction is rolled back as well."
-msgstr ""
+msgstr "当 `@ExactlyOnce` 方法抛出异常时，Kafka 事务将被中止，消费者偏移量将重置为上次提交的位置。该消息将在下一次轮询时自动重试。如果该方法还标注了 `@Transactional` 注解，则数据库事务也会被回滚。"
 
+#, fuzzy
 msgid ""
 "Using the `@ExactlyOnce` annotation, the incoming channel `commit-strategy` and `failure-strategy` attributes are set by default to `ignore`,\n"
 "in order to allow the Kafka transaction to manage the offset commits."
-msgstr ""
+msgstr "使用 `@ExactlyOnce` 注解时，传入通道的 `commit-strategy` 和 `failure-strategy` 属性默认设置为 `ignore` ，以便让 Kafka 事务来管理偏移量的提交。"
 
+#, fuzzy
 msgid "Routing to a Different Topic"
-msgstr ""
+msgstr "跳转到另一个主题"
 
+#, fuzzy
 msgid "To route records to a different topic within the exactly-once transaction (e.g., a dead-letter topic), return a `ProducerRecord` with the target topic:"
-msgstr ""
+msgstr "要在“仅一次”事务内将记录路由到另一个主题（例如，死信主题），请返回一个包含目标主题的 `ProducerRecord` ："
 
+#, fuzzy
 msgid "The record is sent transactionally — if the transaction is aborted, neither the main output nor the dead-letter record is published."
-msgstr ""
+msgstr "该记录以事务方式发送——如果事务被中止，则主输出和死信记录均不会被发布。"
 
+#, fuzzy
 msgid "Manual Exactly-Once with <code>KafkaTransactions</code>"
-msgstr ""
+msgstr "使用 <code>KafkaTransactions</code> 实现手动“仅执行一次”"
 
+#, fuzzy
 msgid "For more advanced use cases, the `KafkaTransactions` custom emitter provides a way to apply exactly-once processing to an incoming Kafka message inside a transaction."
-msgstr ""
+msgstr "对于更高级的应用场景， `KafkaTransactions` 自定义发射器提供了一种方法，可在事务内部对传入的 Kafka 消息应用“仅处理一次”的处理机制。"
 
 msgid "The following example includes a batch of Kafka records inside a transaction."
 msgstr "以下示例包括在事务中进行 Kafka 记录的批处理。"
@@ -1477,8 +1519,9 @@ msgid ""
 "In this case, the `deserializer` configuration is not necessary as the <<serialization-autodetection>> is enabled by default."
 msgstr "现在，您的Kafka消息将包含 `Fruit` 数据对象的Jackson序列化格式。在这种情况下，`deserializer` 的配置不是必须的，因为 link:#serialization-autodetection[[序列化自动侦测]] 是默认启用的。"
 
+#, fuzzy
 msgid "If you want to deserialize a list of fruits, you need to create a deserializer with a Jackson `TypeReference` denoting the generic collection used."
-msgstr ""
+msgstr "如果你想对一个水果列表进行反序列化，需要创建一个反序列化器，并使用一个表示所用泛型集合的 Jackson `TypeReference` 。"
 
 msgid "Serializing via JSON-B"
 msgstr "通过JSON-B进行序列化"
@@ -1502,8 +1545,9 @@ msgstr "最后，通过配置来使您的 channels 使用JSON-B串行器和反�
 msgid "Now, your Kafka messages will contain a JSON-B serialized representation of your `Fruit` data object."
 msgstr "现在，您的Kafka消息将包含 `Fruit` 数据对象的JSON-B序列化格式。"
 
+#, fuzzy
 msgid "If you want to deserialize a list of fruits, you need to create a deserializer with a `Type` denoting the generic collection used."
-msgstr ""
+msgstr "如果你想对一个水果列表进行反序列化，需要创建一个反序列化器，并指定一个表示所用泛型集合的 `Type` 。"
 
 msgid "Avro Serialization"
 msgstr "Avro序列化"
@@ -1693,11 +1737,12 @@ msgid ""
 "This approach is not intrusive as it's based on built-in Kafka client metrics."
 msgstr "响应式消息传递的 _启动_ 和 _就绪_ 检查提供了两种策略。默认策略是确认是否与broker建立了活动连接。这种方法不具有侵入性，因为它基于内置的Kafka客户端指标。"
 
+#, fuzzy
 msgid ""
 "Using the `health-topic-verification-enabled=true` attribute, _startup_ probe uses an _admin client_ to check for the list of topics.\n"
 "Whereas the _readiness_ probe for an incoming channel checks that at least one partition is assigned for consumption,\n"
 "and for an outgoing channel checks that the topic used by the producer exists in the broker."
-msgstr ""
+msgstr "使用 `health-topic-verification-enabled=true` 属性时 _，启动_ 探针会使用 _管理客户端_ 来检查主题列表。而对于入站通道， _就绪_ 探针会检查是否至少分配了一个分区用于消费；对于出站通道，则会检查发布者使用的主题是否存在于消息代理中。"
 
 msgid ""
 "Note that to achieve this, an _admin connection_ is required.\n"
@@ -1737,15 +1782,15 @@ msgstr "还可以按通道收集指标，并以 Micrometer 仪表的形式展示
 
 #, fuzzy
 msgid "`quarkus.messaging.message.count` : The number of messages produced or received"
-msgstr "`quarkus.messaging.message.count` ：生成或接收的消息数量"
+msgstr "`quarkus.messaging.message.count` ：已发送或接收的消息数量"
 
 #, fuzzy
 msgid "`quarkus.messaging.message.acks` : The number of messages processed successfully"
-msgstr "`quarkus.messaging.message.acks` ：成功处理的消息数"
+msgstr "`quarkus.messaging.message.acks` ：成功处理的消息数量"
 
 #, fuzzy
 msgid "`quarkus.messaging.message.failures` : The number of messages processed with failures"
-msgstr "`quarkus.messaging.message.failures` ：处理失败的消息数量"
+msgstr "`quarkus.messaging.message.failures` ：处理过程中出现故障的消息数量"
 
 #, fuzzy
 msgid "`quarkus.messaging.message.duration` : The duration of the message processing."
@@ -1760,7 +1805,7 @@ msgid ""
 "The https://smallrye.io/smallrye-reactive-messaging/latest/concepts/observability/[message observation]\n"
 "depends on intercepting messages and therefore doesn't support channels consuming messages with\n"
 "a custom message type such as `IncomingKafkaRecord`, `KafkaRecord`, `IncomingKafkaRecordBatch` or `KafkaRecordBatch`."
-msgstr "link:https://smallrye.io/smallrye-reactive-messaging/latest/concepts/observability/[消息监听] 依赖于拦截消息，因此不支持使用自定义消息类型（如 `IncomingKafkaRecord` 、 `KafkaRecord` 、 `IncomingKafkaRecordBatch` 或 `KafkaRecordBatch` ）的通道来消费消息。"
+msgstr "link:https://smallrye.io/smallrye-reactive-messaging/latest/concepts/observability/[消息监听] 依赖于拦截消息，因此不支持使用自定义消息类型（如 `IncomingKafkaRecord` 、 `KafkaRecord` 、 `IncomingKafkaRecordBatch` 或 `KafkaRecordBatch` ）消费消息的通道。"
 
 #, fuzzy
 msgid ""
@@ -1798,10 +1843,11 @@ msgstr "禁用 JMX MBean 注册"
 msgid "To disable JMX MBean registration, set the following property in your `application.properties`:"
 msgstr "要禁用 JMX MBean 注册，请在 `应用程序属性` 中设置以下属性："
 
+#, fuzzy
 msgid ""
 "When disabled, the `AppInfoParser` skips the JMX MBean registration and the default value for `kafka.metric.reporters` is set to empty, preventing the `JmxReporter` from being loaded.\n"
 "Kafka client metrics are available through Micrometer when the xref:telemetry-micrometer.adoc[Micrometer extension] is present."
-msgstr ""
+msgstr "禁用后 `，AppInfoParser` 将跳过 JMX MBean 注册，且 `kafka.metric.reporters` 的默认值将设为空，从而阻止 `JmxReporter` 被加载。当存在 xref:telemetry-micrometer.adoc[Micrometer 扩展时] ，可通过 Micrometer 获取 Kafka 客户端指标。"
 
 msgid "Authentication with OAuth"
 msgstr "用OAuth进行认证"
@@ -1819,8 +1865,9 @@ msgstr "这个依赖提供了处理OAuth工作流所需的回调处理器。然�
 msgid "Update the `oauth.client.id`, `oauth.client.secret` and `oauth.token.endpoint.uri` values."
 msgstr "更改 `oauth.client.id` ， `oauth.client.secret` 和 `oauth.token.endpoint.uri` 值。"
 
+#, fuzzy
 msgid "OAuth authentication works for both JVM and native modes. Since SSL is not enabled by default in native mode, `quarkus.ssl.native=true` must be added to support JaasClientOauthLoginCallbackHandler, which uses SSL. (See the xref:native-and-ssl.adoc[Using SSL with Native Executables] guide for more details.)"
-msgstr ""
+msgstr "OAuth 身份验证在 JVM 模式和本机模式下均可正常工作。由于本机模式下默认未启用 SSL，因此必须添加 `quarkus.ssl.native=true` 来支持 JaasClientOauthLoginCallbackHandler，因为该组件会使用 SSL。（更多详细信息，请参阅《 xref:native-and-ssl.adoc[在本机可执行文件中使用 SSL] 》指南。）"
 
 #, fuzzy
 msgid "TLS Configuration"
@@ -1898,8 +1945,9 @@ msgstr "使用 `send` 方法向 `orders`  channel 发送一个消息。应用程
 msgid "Use the `received` method on `beverages` channel to check the messages produced by the application."
 msgstr "在 `beverages`  channel 上使用 `received` 方法来检查应用程序产生的消息。"
 
+#, fuzzy
 msgid "If your Kafka consumer is batch based, you will need to send a batch of messages to the channel by creating them manually."
-msgstr ""
+msgstr "如果您的 Kafka 消费者采用批处理模式，则需要通过手动创建消息，将一批消息发送到通道中。"
 
 msgid "For instance:"
 msgstr "比如："
@@ -1937,7 +1985,7 @@ msgstr "默认情况下，内存通道会在调用者线程上分发消息，而
 msgid ""
 "The `quarkus-test-vertx` dependency provides the `@io.quarkus.test.vertx.RunOnVertxContext` annotation,\n"
 "which when used on a test method, executes the test on a Vert.x context."
-msgstr "`quarkus-test-vertx` 依赖关系提供了 `@io.quarkus.test.vertx.RunOnVertxContext` 注解，在测试方法中使用该注解时，测试将在 Vert.x 上下文中执行。"
+msgstr "`quarkus-test-vertx` 依赖项提供了 `@io.quarkus.test.vertx.RunOnVertxContext` 注解，当将其应用于测试方法时，该测试将在 Vert.x 上下文中执行。"
 
 #, fuzzy
 msgid "However, most of the other connectors handle context propagation dispatching messages on separate duplicated Vert.x contexts."
@@ -3469,8 +3517,9 @@ msgstr "持久化该实体对象。它会返回一个 `Uni<Fruit>` 。"
 msgid "Switch back to a `Uni<Void>`."
 msgstr "切换并返回 `Uni<Void>` 。"
 
+#, fuzzy
 msgid "Close the session - this closes the connection with the database. The connection can then be recycled."
-msgstr ""
+msgstr "关闭会话——这将关闭与数据库的连接。随后该连接即可被重复利用。"
 
 #, fuzzy
 msgid ""
@@ -3493,8 +3542,9 @@ msgstr "让我们假设以下过："
 msgid "You receive an HTTP request with a payload,"
 msgstr "您收到一个带有payload的HTTP请求,"
 
+#, fuzzy
 msgid "You create a Hibernate entity instance from this payload,"
-msgstr ""
+msgstr "您可以根据此有效载荷创建一个 Hibernate 实体实例，"
 
 msgid "You persist that entity into a database,"
 msgstr "您将该实体持久化到数据库中,"
@@ -3569,10 +3619,11 @@ msgstr "您将该 channel 作为一个 `Publisher` 或 `Multi` 从HTTP方法中�
 msgid "The following code provides an example:"
 msgstr "以下代码提供了一个例子："
 
+#, fuzzy
 msgid ""
 "Some environments cut the SSE connection when there is not enough activity.\n"
 "The workaround consists of sending _ping_ messages (or empty objects) periodically."
-msgstr ""
+msgstr "在某些环境下，如果活动不足，SSE 连接会被断开。解决方法是定期发送 _ping_ 消息（或空对象）。"
 
 msgid ""
 "The workaround is a bit more complex as besides sending the fruits coming from Kafka, we need to send pings periodically.\n"
@@ -3637,10 +3688,11 @@ msgstr "在 Kafka 事务内部将有效载荷发送至 Kafka。"
 msgid "Persist the entity into the database in a Hibernate Reactive transaction."
 msgstr "在 Hibernate Reactive 事务中将实体持久化到数据库中。"
 
+#, fuzzy
 msgid ""
 "Once the persist operation completes, and there are no errors, the Kafka transaction is committed.\n"
 "The result is omitted and returned as the HTTP response."
-msgstr ""
+msgstr "一旦持久化操作完成且未出现错误，Kafka 事务即被提交。结果将被省略，并作为 HTTP 响应返回。"
 
 #, fuzzy
 msgid ""
@@ -3666,7 +3718,7 @@ msgstr "将有效载荷持久化，并将该实体发送到 Kafka。"
 
 #, fuzzy
 msgid "Alternatively, you can use the `@WithTransaction` annotation to start a transaction and commit it when the method returns:"
-msgstr "或者，您可以使用 `@WithTransaction` 注解来启动事务，并在方法返回时提交该事务："
+msgstr "或者，你可以使用 `@WithTransaction` 注解来启动事务，并在方法返回时提交该事务："
 
 #, fuzzy
 msgid "Start a Hibernate Reactive transaction and commit it when the method returns."

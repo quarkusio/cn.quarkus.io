@@ -15,7 +15,7 @@ msgid ""
 "This guide explains how https://openjdk.org/jeps/328[Flight Recorder] can be extended to provide additional insight into your Quarkus application.\n"
 "JFR records various information from the Java standard API and JVM as events.\n"
 "By adding the Quarkus JFR extension, you can add custom Quarkus events to JFR. This will help you solve potential problems in your application."
-msgstr "本指南介绍了如何扩展 link:https://openjdk.org/jeps/328[Flight Recorder，] 以便更深入地了解您的 Quarkus 应用程序。JFR 会将 Java 标准 API 和 JVM 中的各种信息作为事件进行记录。通过添加 Quarkus JFR 扩展，您可以向 JFR 中添加自定义的 Quarkus 事件。这将有助于您解决应用程序中的潜在问题。"
+msgstr "本指南介绍了如何扩展 link:https://openjdk.org/jeps/328[Flight Recorder，] 以便更深入地了解您的 Quarkus 应用程序。JFR 会将来自 Java 标准 API 和 JVM 的各种信息作为事件进行记录。通过添加 Quarkus JFR 扩展，您可以向 JFR 中添加自定义的 Quarkus 事件。这将有助于您解决应用程序中可能出现的问题。"
 
 #, fuzzy
 msgid "This document is part of the xref:observability.adoc[Observability in Quarkus reference guide] which features this and other observability related components."
@@ -40,8 +40,9 @@ msgstr "大概15分钟"
 msgid "An IDE"
 msgstr "编辑器"
 
+#, fuzzy
 msgid "JDK {jdk-version-earliest}+ installed with `JAVA_HOME` configured appropriately"
-msgstr ""
+msgstr "已安装 JDK {jdk-version-earliest}，且 `JAVA_HOME` 已正确配置"
 
 msgid "Apache Maven {maven-version}"
 msgstr "Apache Maven {maven-version}"
@@ -187,7 +188,7 @@ msgstr "JDK 任务控制中心"
 msgid ""
 "JMC is essentially a GUI for JFR.\n"
 "Some Java distributions include JMC, but if not, you need to download it manually."
-msgstr "JMC 本质上是 JFR 的图形用户界面（GUI）。某些 Java 发行版中包含 JMC，但如果未包含，则需要手动下载。"
+msgstr "JMC 本质上是 JFR 的图形用户界面（GUI）。某些 Java 发行版中已包含 JMC，但如果未包含，则需要手动下载。"
 
 #, fuzzy
 msgid "To see a list of events using JMC, first we load the JFR file in JMC as follows."
@@ -235,7 +236,7 @@ msgid ""
 "Thus, events might overlap in JMC.\n"
 "This could make it difficult for you to see the events you want to see.\n"
 "To avoid this, we recommend to use <<identifying-requests,Request IDs>> to filter events so that you only see the information about the requests you want to see."
-msgstr "该扩展程序能够同时记录多个 JFR 事件（这些事件可能由不同线程发出，或在响应式执行模型中由同一线程发出）。因此，事件在 JMC 中可能会发生重叠。这可能会使您难以查看想要查看的事件。 为避免这种情况，我们建议使用 xref:identifying-requests[请求 ID] 来过滤事件，这样您就能只查看所需请求的相关信息。"
+msgstr "该扩展程序能够同时记录多个 JFR 事件（这些事件可能由不同线程发出，或在响应式执行模型中由同一线程发出）。因此，事件在 JMC 中可能会重叠。这可能会使您难以查看想要查看的事件。 为避免这种情况，我们建议使用 xref:identifying-requests[请求 ID] 来过滤事件，这样您就能只查看所需请求的相关信息。"
 
 msgid "Events"
 msgstr "活动"
@@ -260,8 +261,9 @@ msgid ""
 "In this case, the span ID will be null."
 msgstr "如果我们尚未启用 OpenTelemetry 扩展，该扩展会为每个请求生成一个 ID，并将其作为 traceId 与 JFR 事件关联。在这种情况下，span ID 将为 null。"
 
+#, fuzzy
 msgid "For now, Quarkus only records REST server and REST Client events, but we plan to use this ID to link each event to each other as we add more events in the future."
-msgstr ""
+msgstr "目前，Quarkus 仅记录 REST 服务器和 REST 客户端事件，但随着未来事件类型的增加，我们计划利用该 ID 将各个事件相互关联起来。"
 
 #, fuzzy
 msgid "Event Implementation Policy"
@@ -274,7 +276,7 @@ msgid ""
 "This is unavoidable due to the design of JFR.\n"
 "This means that events are not recorded forever if there are prolonged processing.\n"
 "Therefore, you will not be aware of prolonged processing."
-msgstr "当 JFR 开始记录一个事件时，该事件尚未写入 JFR；但当 JFR 提交该事件时，该事件才会被记录下来。 因此，在转储时已开始记录但尚未提交的事件不会被转储。这是由于 JFR 的设计所致，无法避免。这意味着，如果存在长时间的处理过程，这些事件并不会被永久记录。因此，您将无法察觉到这些长时间的处理过程。"
+msgstr "当 JFR 开始记录一个事件时，该事件尚未被记录到 JFR 中，但当它提交该事件时，该事件才会被记录下来。 因此，在转储时已开始记录但尚未提交的事件不会被转储。这是由于 JFR 的设计所致，无法避免。这意味着，如果存在长时间的处理过程，这些事件并不会被永久记录。因此，您将无法察觉到这些长时间的处理过程。"
 
 #, fuzzy
 msgid ""
@@ -369,61 +371,77 @@ msgstr "“资源方法”记录了实际执行的方法。我们可以根据 HT
 msgid "Client records information about the accessing client."
 msgstr "客户端会记录有关访问客户端的信息。"
 
+#, fuzzy
 msgid "REST Client Event"
-msgstr ""
+msgstr "REST 客户端事件"
 
+#, fuzzy
 msgid "This event is recorded when the Quarkus REST Client extension is enabled."
-msgstr ""
+msgstr "当启用 Quarkus REST 客户端扩展时，会记录此事件。"
 
+#, fuzzy
 msgid "RestClient"
-msgstr ""
+msgstr "RestClient"
 
+#, fuzzy
 msgid "Records the time period from the moment the REST Client starts sending a request until the response has been received or the request has failed."
-msgstr ""
+msgstr "记录从 REST 客户端开始发送请求起，直到收到响应或请求失败为止的时间段。"
 
+#, fuzzy
 msgid "This event has the following information."
-msgstr ""
+msgstr "该活动包含以下信息。"
 
+#, fuzzy
 msgid "Address"
-msgstr ""
+msgstr "地址"
 
+#, fuzzy
 msgid "Client Name"
-msgstr ""
+msgstr "客户名称"
 
 msgid "Status"
 msgstr "状态"
 
+#, fuzzy
 msgid "Failure"
-msgstr ""
+msgstr "失败"
 
+#, fuzzy
 msgid "HTTP Method records the HTTP Method of the outgoing request."
-msgstr ""
+msgstr "“HTTP 方法”记录了出站请求的 HTTP 方法。"
 
+#, fuzzy
 msgid ""
 "URI records the URI path template of the invoked REST Client method, for example `/hello/{name}`.\n"
 "If no template is available, the URI path is recorded instead.\n"
 "Query parameters are never recorded."
-msgstr ""
+msgstr "URI 会记录被调用的 REST 客户端方法的 URI 路径模板，例如 `/hello/{name}` 。如果没有模板，则记录 URI 路径本身。查询参数绝不会被记录。"
 
+#, fuzzy
 msgid "Address records the host and port of the remote endpoint."
-msgstr ""
+msgstr "地址记录了远程端点的主机和端口。"
 
+#, fuzzy
 msgid "Client Name records the config key of the REST Client that sent the request."
-msgstr ""
+msgstr "“客户端名称”记录了发送该请求的 REST 客户端的配置键。"
 
+#, fuzzy
 msgid "Status records the HTTP status code of the response, or `0` if no response was received."
-msgstr ""
+msgstr "Status 记录响应的 HTTP 状态码；如果未收到响应，则记录为 `0` 。"
 
+#, fuzzy
 msgid "Failure records the class name of the exception if the request failed, for example when the connection was refused."
-msgstr ""
+msgstr "如果请求失败（例如连接被拒绝），则会记录该异常的类名。"
 
+#, fuzzy
 msgid ""
 "When the request is sent while a REST server request is being processed, the event shares the trace ID of the corresponding REST server event.\n"
 "This makes it possible to see which remote calls were made by each REST server request."
-msgstr ""
+msgstr "当在处理 REST 服务器请求期间发送该请求时，该事件将与相应的 REST 服务器事件共享同一条 trace ID。这样就可以查看每个 REST 服务器请求发起了哪些远程调用。"
 
+#, fuzzy
 msgid "Requests whose response is streamed as a `Multi` are not recorded."
-msgstr ""
+msgstr "响应以 `Multi` 格式流式传输的请求不会被记录。"
 
 #, fuzzy
 msgid "Runtime Event"
@@ -473,7 +491,7 @@ msgid ""
 "To enable JFR on native executables, it is usually built with `--enable-monitoring`.\n"
 "However, we can enable JFR in Quarkus native executables by adding `jfr` to the configuration property `quarkus.native.monitoring`.\n"
 "There are two ways to set up this configuration: by including it in the `application.properties` or by specifying it at build time."
-msgstr "要在本机可执行文件中启用 JFR，通常需要在构建时使用 `--enable-monitoring` 选项。不过，我们也可以通过在配置属性 `quarkus.native.monitoring` 中添加 `jfr` 来启用 Quarkus 本机可执行文件中的 JFR。 有两种方式可以设置此配置：将其包含在 `application.properties` 中，或者在构建时进行指定。"
+msgstr "要在本机可执行文件上启用 JFR，通常需要使用 `--enable-monitoring` 选项进行编译。不过，我们也可以通过在配置属性 `quarkus.native.monitoring` 中添加 `jfr` 来启用 Quarkus 本机可执行文件中的 JFR。 有两种方式可以设置此配置：将其包含在 `application.properties` 中，或者在构建时进行指定。"
 
 #, fuzzy
 msgid "The first method is to first configure settings in `application.properties`."
@@ -540,7 +558,7 @@ msgstr "Quarkus JFR 扩展将公共 API 与运行时实现分离。因此，其�
 
 #, fuzzy
 msgid "At deployment time, an extension can detect whether the application has enabled the Quarkus JFR extension by using Quarkus capabilities:"
-msgstr "在部署时，扩展可以通过 Quarkus 功能检测应用程序是否已启用 Quarkus JFR 扩展："
+msgstr "在部署时，扩展可以通过使用 Quarkus 功能来检测应用程序是否已启用 Quarkus JFR 扩展："
 
 #, fuzzy
 msgid ""
@@ -560,7 +578,7 @@ msgid ""
 "For example, a general REST application retrieves the data needed for processing from a datastore.\n"
 "If REST events are not associated with datastore events, it is impossible to know which datastore events were processed in each REST request.\n"
 "When the two events are associated, we know immediately which datastore event was processed in each REST request."
-msgstr "我们建议将新事件与现有事件建立关联。在分析耗时较长的流程细节时，这种关联非常有用。 例如，一个典型的 REST 应用程序会从数据存储中检索处理所需的数据。如果 REST 事件未与数据存储事件建立关联，就无法得知每个 REST 请求中处理了哪些数据存储事件。当这两类事件建立关联后，我们就能立即知道每个 REST 请求中处理了哪个数据存储事件。"
+msgstr "我们建议将新事件与现有事件建立关联。在查看耗时较长的流程细节时，这种关联非常有用。 例如，一个典型的 REST 应用程序会从数据存储中检索处理所需的数据。如果 REST 事件未与数据存储事件建立关联，就无法得知每个 REST 请求中处理了哪些数据存储事件。当这两类事件建立关联后，我们就能立即知道每个 REST 请求中处理了哪个数据存储事件。"
 
 #, fuzzy
 msgid "Datastore events are not implemented yet."
@@ -707,16 +725,19 @@ msgid ""
 "--"
 msgstr ""
 
+#, fuzzy
 msgid ""
 "[[quarkus-jfr_quarkus-jfr-rest-client-enabled]] [.property-path]##link:#quarkus-jfr_quarkus-jfr-rest-client-enabled[`+++quarkus.jfr.rest-client.enabled+++`]##\n"
 "config_property_copy_button:+++quarkus.jfr.rest-client.enabled+++[]"
-msgstr ""
+msgstr " link:#quarkus-jfr_quarkus-jfr-rest-client-enabled[quarkus.jfr.rest-client.enabled]config_property_copy_button:quarkus.jfr.rest-client.enabled[]"
 
+#, fuzzy
 msgid "If false, only REST Client events in quarkus-jfr are not recorded even if JFR is enabled. In this case, other quarkus-jfr, Java standard API and virtual machine information will be recorded according to the setting. Default value is `true`"
-msgstr ""
+msgstr "如果为 false，即使启用了 JFR，也仅不记录 quarkus-jfr 中的 REST 客户端事件。在这种情况下，其他 quarkus-jfr、Java 标准 API 以及虚拟机信息将根据设置进行记录。默认值为 `true` 。"
 
+#, fuzzy
 msgid "Environment variable: env_var_with_copy_button:+++QUARKUS_JFR_REST_CLIENT_ENABLED+++[]"
-msgstr ""
+msgstr "环境变量：env_var_with_copy_button:QUARKUS_JFR_REST_CLIENT_ENABLED[]"
 
 #. mt: deepl
 #, fuzzy

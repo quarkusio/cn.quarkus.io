@@ -20,7 +20,7 @@ msgid ""
 "By specifying permitted origins, methods, and headers, Quarkus servers can use the CORS filter to enable browsers to request resources across domains while maintaining controlled access.\n"
 "This mechanism enhances security and supports legitimate cross-origin requests.\n"
 "For more on origin definitions, see the link:https://datatracker.ietf.org/doc/html/rfc6454[Web Origin Concept]."
-msgstr "跨源资源共享（CORS）利用 HTTP 头来安全管理浏览器对来自外部源的资源请求。通过指定允许的源、方法和头，Quarkus 服务器可以使用 CORS 过滤器，在保持受控访问的同时，允许浏览器跨域请求资源。该机制增强了安全性，并支持合法的跨源请求。 有关源定义的更多信息，请参阅 link:https://datatracker.ietf.org/doc/html/rfc6454[“Web 源概念] ”。"
+msgstr "跨源资源共享（CORS）利用 HTTP 头来安全管理浏览器对来自外部源的资源请求。通过指定允许的源、方法和头，Quarkus 服务器可以利用 CORS 过滤器，在保持受控访问的同时，允许浏览器跨域请求资源。该机制增强了安全性，并支持合法的跨源请求。 有关源定义的更多信息，请参阅 link:https://datatracker.ietf.org/doc/html/rfc6454[“Web 源概念] ”。"
 
 #, fuzzy
 msgid "Enabling the CORS filter"
@@ -36,13 +36,13 @@ msgid ""
 "The filter then adds CORS headers to the HTTP response, informing browsers about allowed origins and access parameters.\n"
 "For preflight requests, the filter returns an HTTP response immediately.\n"
 "For regular CORS requests, the filter denies access with an HTTP 403 status if the request violates the configured policy; otherwise, the filter forwards the request to the destination if the policy allows it."
-msgstr "该过滤器会拦截所有传入的 HTTP 请求，以识别跨源请求并应用已配置的策略。随后，过滤器会在 HTTP 响应中添加 CORS 头，向浏览器告知允许的源和访问参数。对于预检请求，过滤器会立即返回 HTTP 响应。 对于常规的 CORS 请求，如果请求违反了配置的策略，过滤器将返回 HTTP 403 状态码以拒绝访问；否则，如果策略允许，过滤器将把请求转发至目标。"
+msgstr "该过滤器会拦截所有传入的 HTTP 请求，以识别跨源请求并应用已配置的策略。随后，该过滤器会在 HTTP 响应中添加 CORS 头，向浏览器告知允许的源和访问参数。对于预检请求，该过滤器会立即返回一个 HTTP 响应。 对于常规的 CORS 请求，如果请求违反了配置的策略，过滤器将返回 HTTP 403 状态码拒绝访问；否则，如果策略允许，过滤器将把请求转发至目标服务器。"
 
 #, fuzzy
 msgid ""
 "Despite its name, the CORS filter can also prevent CSRF attacks based on link:https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#using-standard-headers-to-verify-origin[Origin verification].\n"
 "Therefore, since the browser is expected to set an link:https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin[Origin header] for cross-origin JavaScript and HTML form requests, you might want to consider using the CORS filter instead of the link:{quarkusio-guides}/security-csrf-prevention[REST CSRF filter]."
-msgstr "尽管名称如此，CORS 过滤器也能通过 link:https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#using-standard-headers-to-verify-origin[源验证] 来防范 CSRF 攻击。因此，鉴于浏览器通常会为跨源 JavaScript 和 HTML 表单请求设置 link:https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin[Origin 头] ，您不妨考虑使用 CORS 过滤器，而非 link:{quarkusio-guides}/security-csrf-prevention[REST CSRF 过滤器] 。"
+msgstr "尽管名称如此，CORS 过滤器也能通过 link:https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#using-standard-headers-to-verify-origin[源验证] 来防范 CSRF 攻击。因此，鉴于浏览器通常会为跨源 JavaScript 和 HTML 表单请求设置 link:https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin[Origin 头] ，您不妨考虑使用 CORS 过滤器来代替 link:{quarkusio-guides}/security-csrf-prevention[REST CSRF 过滤器] 。"
 
 #, fuzzy
 msgid "You must confirm that the browser sets an `Origin` header for cross-origin requests when accessing your application, especially with HTML forms, before using the CORS filter to prevent CSRF through link:https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#using-standard-headers-to-verify-origin[Origin verification]."
@@ -627,18 +627,21 @@ msgstr "要在应用程序中强制执行 CORS 策略，请通过 `io.quarkus.ve
 msgid "Use the `io.quarkus.vertx.http.security.CORS` builder to create a complete CORS configuration:"
 msgstr "使用 `io.quarkus.vertx.http.security.CORS` 构建器来创建完整的 CORS 配置："
 
+#, fuzzy
 msgid "Debugging rejected CORS requests"
-msgstr ""
+msgstr "调试被拒绝的 CORS 请求"
 
+#, fuzzy
 msgid ""
 "A request rejected by the CORS filter gets a `403` response whose status message starts with `CORS Rejected`, but the response does not say which part of the request was rejected.\n"
 "The filter logs the reason at the `DEBUG` level, so enable that level for its logger to see whether the origin, the method, or a request header was not allowed, or why the same-origin check failed:"
-msgstr ""
+msgstr "被 CORS 过滤器拒绝的请求会收到 `403` 响应，其状态消息 `以“CORS Rejected` ”开头，但响应中并未说明请求的哪一部分被拒绝。 该过滤器会在 `DEBUG` 级别记录拒绝原因，因此请为其日志记录器启用该级别，以便查看是源、方法还是请求头未被允许，或是同源检查失败的原因："
 
+#, fuzzy
 msgid ""
 "Compare the logged origin, method, and headers with the values of `quarkus.http.cors.origins`, `quarkus.http.cors.methods`, and `quarkus.http.cors.headers`.\n"
 "Browsers also report the failed CORS check in their developer tools console, next to the request that triggered it."
-msgstr ""
+msgstr "将记录的源、方法和头部与 `quarkus.http.cors.origins` 、 `quarkus.http.cors.methods` 和 `quarkus.http.cors.headers` 的值进行对比。 浏览器还会在开发者工具控制台中，在触发该问题的请求旁边报告失败的 CORS 检查。"
 
 msgid "References"
 msgstr "参考文献"

@@ -371,7 +371,7 @@ msgid ""
 "So by tracing these system calls,\n"
 "the code paths that end up requesting new aligned or unaligned heap chunks will be recorded.\n"
 "Next, run the Quarkus native executable through `perf record` tracing the `mmap` system call:"
-msgstr "为什么这个 Quarkus 本机可执行文件在启动时会占用约 35MB 的 RSS 空间？为了理解这个数值，本节将使用 `perf` 追踪对 `syscalls:sys_enter_mmap` 的调用。 假设正在使用默认的 link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/optimizations-and-performance/MemoryManagement/#serial-garbage-collector[GraalVM 序列垃圾收集器] ，由于其堆内存的分配机制，对于由 GraalVM 的 `native-image` 生成的原生可执行文件而言，此系统调用尤为值得关注。在由 GraalVM 的 `native-image` 生成的原生可执行文件中，堆内存是通过对齐或未对齐的堆块进行分配的。 所有非数组对象均分配在线程本地对齐的堆块中。默认情况下，每个堆块的大小为 1MB。对于数组，如果其大小超过对齐堆块大小的 1/8，则会分配在未对齐的堆块中，其大小取决于对象本身。 当线程首次分配对象或小型数组时，它会请求一个对齐的堆块，并独占使用该堆块，直到该堆块空间耗尽为止；此时，它将请求另一个对齐的堆块。 因此，通过追踪这些系统调用，最终请求新的对齐或未对齐堆块的代码路径将被记录下来。接下来，通过 `perf record` 追踪 `mmap` 系统调用，运行 Quarkus 本机可执行文件："
+msgstr "为什么这个 Quarkus 本机可执行文件在启动时会占用约 35MB 的 RSS 空间？为了理解这个数值，本节将使用 `perf` 追踪对 `syscalls:sys_enter_mmap` 的调用。 假设正在使用默认的 link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/optimizations-and-performance/MemoryManagement/#serial-garbage-collector[GraalVM 序列垃圾收集器] ，由于其堆内存的分配方式，对于由 GraalVM 的 `native-image` 生成的原生可执行文件而言，该系统调用尤为值得关注。在由 GraalVM 的 `native-image` 生成的原生可执行文件中，堆内存是通过对齐或未对齐的堆块进行分配的。 所有非数组对象均分配在线程本地对齐的堆块中。默认情况下，每个堆块的大小为 1MB。对于数组，如果其大小超过对齐堆块大小的 1/8，则会分配在未对齐的堆块中，其大小取决于对象本身。 当线程首次分配对象或小型数组时，它会请求一个对齐的堆块，并独占使用该堆块，直到该堆块空间耗尽为止；此时，它将请求另一个对齐的堆块。 因此，通过追踪这些系统调用，最终请求新的对齐或未对齐堆块的代码路径将被记录下来。接下来，通过 `perf record` 追踪 `mmap` 系统调用，运行 Quarkus 本机可执行文件："
 
 #. type: Plain text
 #: _versions/3.27/guides/native-reference.adoc
@@ -642,7 +642,7 @@ msgid ""
 "face a considerable challenge coming up with the native image configuration to make their use cases work.\n"
 "These users can tweak their applications to run in JVM mode with the native image agent in order to\n"
 "auto-generate native image configuration that will help them get a head start getting applications to work as native executables."
-msgstr "希望将新库/组件集成到本机映像流程中（例如 link:https://github.com/hierynomus/smbj[smbj] ），或者希望使用需要大量本机映像配置才能运行的 JDK API（例如图形用户界面）的 Quarkus 用户，在制定本机映像配置以实现其用例时面临着相当大的挑战。 这些用户可以调整其应用程序，使其在 JVM 模式下配合原生映像代理运行，从而自动生成原生映像配置，这将帮助他们更快地让应用程序作为原生可执行文件运行起来。"
+msgstr "希望将新库/组件集成到本机映像流程中（例如 link:https://github.com/hierynomus/smbj[smbj] ），或者希望使用需要大量本机映像配置才能运行的 JDK API（例如图形用户界面）的 Quarkus 用户，在制定本机映像配置以使这些用例正常运行时面临着相当大的挑战。 这些用户可以调整其应用程序，使其在 JVM 模式下配合原生映像代理运行，从而自动生成原生映像配置，这将帮助他们更快地让应用程序作为原生可执行文件运行起来。"
 
 #. type: Plain text
 #: _versions/3.27/guides/native-reference.adoc
@@ -663,7 +663,7 @@ msgid ""
 "First, the agent can be cumbersome because it requires the JVM arguments to be modified,\n"
 "and the generated configuration needs to be placed in a specific location such that the subsequent native image builds picks them up.\n"
 "Secondly, the native image configuration produced contains a lot of superfluous configuration that the Quarkus integration takes care of."
-msgstr "对于 Quarkus 用户而言，使用该代理并应用生成的数据可能比较困难。首先，该代理的使用可能比较繁琐，因为它需要修改 JVM 参数，而且生成的配置必须放置在特定位置，以便后续的原生映像构建能够读取这些配置。 其次，生成的本机映像配置中包含大量冗余配置，而这些配置本应由 Quarkus 集成机制自动处理。"
+msgstr "对于 Quarkus 用户而言，使用该代理并应用生成的数据可能比较困难。首先，该代理的使用可能比较繁琐，因为它需要修改 JVM 参数，并且生成的配置文件必须放置在特定位置，以便后续的原生映像构建能够读取这些配置。 其次，生成的本机映像配置中包含大量冗余配置，而这些配置本应由 Quarkus 集成机制自动处理。"
 
 #. type: Plain text
 #: _versions/3.27/guides/native-reference.adoc
@@ -745,7 +745,7 @@ msgid ""
 "By default the generated native image configuration files are not used by subsequent native image building processes.\n"
 "This precaution is taken to avoid situations where seemingly unrelated actions have unintended consequences on the native executable produced,\n"
 "e.g. disabling randomly failing tests."
-msgstr "默认情况下，后续的原生映像构建过程不会使用生成的原生映像配置文件。采取这一预防措施是为了避免某些看似无关的操作对生成的原生可执行文件产生意外影响，例如禁用会随机失败的测试。"
+msgstr "默认情况下，后续的原生映像构建过程不会使用生成的原生映像配置文件。采取这一预防措施是为了避免出现以下情况：看似无关的操作会对生成的原生可执行文件产生意想不到的影响，例如禁用那些会随机失败的测试。"
 
 #. type: Plain text
 #: _versions/3.27/guides/native-reference.adoc
@@ -915,7 +915,7 @@ msgid ""
 "As a last resort, it is possible to debug the native image agent with GDB,\n"
 "see link:https://github.com/oracle/graal/blob/master/substratevm/src/com.oracle.svm.agent/README.md[here]\n"
 "for instructions on how to do that."
-msgstr "本机映像代理本身是一个使用 GraalVM 生成的本机可执行文件，它利用 JVMTI 拦截需要本机映像配置的调用。作为最后手段，可以使用 GDB 对本机映像代理进行调试，具体操作说明请参 link:https://github.com/oracle/graal/blob/master/substratevm/src/com.oracle.svm.agent/README.md[见此处] 。"
+msgstr "本机映像代理本身是一个使用 GraalVM 生成的本机可执行文件，它利用 JVMTI 拦截需要本机映像配置的调用。作为最后手段，可以使用 GDB 对本机映像代理进行调试，具体操作方法请参 link:https://github.com/oracle/graal/blob/master/substratevm/src/com.oracle.svm.agent/README.md[见此处] 。"
 
 #. type: Title =
 #: _versions/3.27/guides/native-reference.adoc
@@ -1963,7 +1963,7 @@ msgid ""
 "or walk up the stack using `gdb`’s `up` command to see what part of our code led to this situation.\n"
 "For more information about using `gdb` to debug native executables, see the\n"
 "link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/debugging-and-diagnostics/DebugInfo/[GraalVM Debug Info Feature] guide."
-msgstr "现在我们可以检查 `第 169` 行，从而初步了解可能出错的原因（在此例中，我们看到程序在首次从 src 读取数据时失败，而 src 中包含地址 `0x0000` ），或者使用 `gdb 的` `up` 命令向上遍历调用栈，以查看代码的哪一部分导致了这种情况。 有关使用 `gdb` 调试本机可执行文件的更多信息，请参阅《 link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/debugging-and-diagnostics/DebugInfo/[GraalVM 调试信息功能指南] 》。"
+msgstr "现在我们可以检查 `第 169` 行，从而初步了解可能出错的原因（在此例中，我们看到程序在首次从 src 读取数据时失败，而 src 中包含地址 `0x0000` ），或者使用 `gdb 的` `up` 命令向上追踪栈帧，以查看代码的哪一部分导致了这种情况。 有关使用 `gdb` 调试本机可执行文件的更多信息，请参阅《 link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/debugging-and-diagnostics/DebugInfo/[GraalVM 调试信息功能指南] 》。"
 
 #. type: Title =
 #: _versions/3.27/guides/native-reference.adoc

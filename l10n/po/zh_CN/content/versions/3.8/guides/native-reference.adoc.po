@@ -283,7 +283,7 @@ msgid ""
 "So by tracing these system calls,\n"
 "the code paths that end up requesting new aligned or unaligned heap chunks will be recorded.\n"
 "Next, run the Quarkus native executable through `perf record` tracing the `mmap` system call:"
-msgstr "为什么这个 Quarkus 本机可执行文件在启动时会占用约 35MB 的 RSS 空间？为了理解这个数值，本节将使用 `perf` 追踪对 `syscalls:sys_enter_mmap` 的调用。 假设正在使用默认的 link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/optimizations-and-performance/MemoryManagement/#serial-garbage-collector[GraalVM 序列垃圾收集器] ，由于其堆内存的分配机制，对于由 GraalVM 的 `native-image` 生成的原生可执行文件而言，此系统调用尤为值得关注。在由 GraalVM 的 `native-image` 生成的原生可执行文件中，堆内存是通过对齐或未对齐的堆块进行分配的。 所有非数组对象均分配在线程本地对齐的堆块中。默认情况下，每个堆块的大小为 1MB。对于数组，如果其大小超过对齐堆块大小的 1/8，则会分配在未对齐的堆块中，其大小取决于对象本身。 当线程首次分配对象或小型数组时，它会请求一个对齐的堆块，并独占使用该堆块，直到该堆块空间耗尽为止；此时，它将请求另一个对齐的堆块。 因此，通过追踪这些系统调用，最终请求新的对齐或未对齐堆块的代码路径将被记录下来。接下来，通过 `perf record` 追踪 `mmap` 系统调用，运行 Quarkus 本机可执行文件："
+msgstr "为什么这个 Quarkus 本机可执行文件在启动时会占用约 35MB 的 RSS 空间？为了理解这个数值，本节将使用 `perf` 追踪对 `syscalls:sys_enter_mmap` 的调用。 假设正在使用默认的 link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/optimizations-and-performance/MemoryManagement/#serial-garbage-collector[GraalVM 序列垃圾收集器] ，由于其堆内存的分配方式，对于由 GraalVM 的 `native-image` 生成的原生可执行文件而言，该系统调用尤为值得关注。在由 GraalVM 的 `native-image` 生成的原生可执行文件中，堆内存是通过对齐或未对齐的堆块进行分配的。 所有非数组对象均分配在线程本地对齐的堆块中。默认情况下，每个堆块的大小为 1MB。对于数组，如果其大小超过对齐堆块大小的 1/8，则会分配在未对齐的堆块中，其大小取决于对象本身。 当线程首次分配对象或小型数组时，它会请求一个对齐的堆块，并独占使用该堆块，直到该堆块空间耗尽为止；此时，它将请求另一个对齐的堆块。 因此，通过追踪这些系统调用，最终请求新的对齐或未对齐堆块的代码路径将被记录下来。接下来，通过 `perf record` 追踪 `mmap` 系统调用，运行 Quarkus 本机可执行文件："
 
 #, fuzzy
 msgid ""
@@ -1279,7 +1279,7 @@ msgid ""
 "or walk up the stack using `gdb`’s `up` command to see what part of our code led to this situation.\n"
 "For more information about using `gdb` to debug native executables, see the\n"
 "link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/debugging-and-diagnostics/DebugInfo/[GraalVM Debug Info Feature] guide."
-msgstr "现在我们可以检查 `第 169` 行，从而初步了解可能出错的原因（在此例中，我们看到程序在首次从 src 读取数据时失败，而 src 中包含地址 `0x0000` ），或者使用 `gdb 的` `up` 命令向上遍历调用栈，以查看代码的哪一部分导致了这种情况。 有关使用 `gdb` 调试本机可执行文件的更多信息，请参阅《 link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/debugging-and-diagnostics/DebugInfo/[GraalVM 调试信息功能指南] 》。"
+msgstr "现在我们可以检查 `第 169` 行，从而初步了解可能出错的原因（在此例中，我们看到程序在首次从 src 读取数据时失败，而 src 中包含地址 `0x0000` ），或者使用 `gdb 的` `up` 命令向上追踪栈帧，以查看代码的哪一部分导致了这种情况。 有关使用 `gdb` 调试本机可执行文件的更多信息，请参阅《 link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/debugging-and-diagnostics/DebugInfo/[GraalVM 调试信息功能指南] 》。"
 
 #, fuzzy
 msgid "Frequently Asked Questions"

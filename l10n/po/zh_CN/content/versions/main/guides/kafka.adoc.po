@@ -67,7 +67,7 @@ msgstr "配置 SmallRye Kafka 连接器"
 
 #, fuzzy
 msgid "Because SmallRye Reactive Messaging framework supports different messaging backends like Apache Kafka, AMQP, Apache Camel, JMS, MQTT, etc., it employs a generic vocabulary:"
-msgstr "由于 SmallRye 响应式消息传递框架支持 Apache Kafka、AMQP、Apache Camel、JMS、MQTT 等不同的消息传递后端，因此它采用了一套通用术语："
+msgstr "由于 SmallRye 响应式消息传递框架支持多种消息传递后端（如 Apache Kafka、AMQP、Apache Camel、JMS、MQTT 等），因此它采用了一套通用术语："
 
 msgid "Applications send and receive *messages*. A message wraps a _payload_ and can be extended with some _metadata_. With the Kafka connector, a _message_ corresponds to a Kafka _record_."
 msgstr "应用程序发送和接收 *messages* 。一条消息包含一个 _payload_ ，并可以用一些 _metadata_ 进行扩展。通过Kafka connector，一条 _message_ 对应于一条Kafka _record_。"
@@ -272,7 +272,7 @@ msgid ""
 "The connector will be marked as unhealthy if no processing state is persisted to the state store in `checkpoint.unsynced-state-max-age.ms` (default: 10000).\n"
 "If `checkpoint.unsynced-state-max-age.ms` is set to less than or equal to 0, it does not perform any health check verification.\n"
 "For more information, see <<stateful-processing-checkpointing>>"
-msgstr "`检查点` 允许将消费者偏移量持久化到 *状态存储中* ，而非将其提交回 Kafka 代理。通过使用 `CheckpointMetadata` API，消费者代码可以将 _处理状态_ （包含记录偏移量）持久化，以标记消费者的处理进度。 当处理从先前持久化的偏移量继续时，系统会将 Kafka 消费者定位到该偏移量，并恢复持久化的状态，从而从中断处继续进行有状态处理。 检查点策略会在本地保存与最新偏移量相关的处理状态，并定期将其持久化到状态存储中（周期由 `auto.commit.interval.ms` 指定，默认值为 5000）。 如果在 `checkpoint.unsynced-state-max-age.ms` （默认：10000）的时间内未将任何处理状态持久化到状态存储中，连接器将被标记为“不健康”。 如果 `checkpoint.unsynced-state-max-age.ms` 设置为小于或等于 0，则不会执行任何健康检查验证。有关更多信息，请参阅 <<stateful-processing-checkpointing>>"
+msgstr "`检查点` 允许将消费者偏移量持久化到 *状态存储中* ，而不是将其提交回 Kafka 代理。通过使用 `CheckpointMetadata` API，消费者代码可以将 _处理状态_ （包含记录偏移量）持久化，以标记消费者的处理进度。 当处理从先前持久化的偏移量继续时，系统会将 Kafka 消费者定位到该偏移量，并恢复持久化的状态，从而从中断处继续进行有状态处理。 检查点策略会在本地保存与最新偏移量相关的处理状态，并定期将其持久化到状态存储中（周期由 `auto.commit.interval.ms` 指定，默认值为 5000）。 如果在 `checkpoint.unsynced-state-max-age.ms` （默认值：10000）的时间内未将任何处理状态持久化到状态存储中，则连接器将被标记为“不健康”。 如果 `checkpoint.unsynced-state-max-age.ms` 设置为小于或等于 0，则不会执行任何健康检查验证。有关更多信息，请参阅 <<stateful-processing-checkpointing>>"
 
 #, fuzzy
 msgid ""
@@ -281,7 +281,7 @@ msgid ""
 "message will always be committed, even if older messages have not finished being processed. In case of an incident such as a crash, processing would restart after the last commit, leading\n"
 "to older messages never being successfully and fully processed, which would appear as message loss.\n"
 "This strategy should not be used in high load environment, as offset commit is expensive. However, it reduces the risk of duplicates."
-msgstr "`“最新` 提交”策略会在关联消息被确认后立即提交Kafka消费者收到的记录偏移量（如果该偏移量大于之前已提交的偏移量）。如果通道在处理消息时未执行任何异步处理，则该策略可提供“至少一次”的投递保证。 具体来说，即使较早的消息尚未处理完毕，系统也会始终提交最近一条已确认消息的偏移量。 如果发生崩溃等故障，处理将在最后一次提交后重新开始，导致较早的消息无法成功且完全地被处理，这会表现为消息丢失。由于偏移量提交的开销较大，因此不应在高负载环境中使用此策略。不过，它能降低消息重复的风险。"
+msgstr "`“最新` 提交”策略会在关联消息被确认后立即提交Kafka消费者收到的记录偏移量（如果该偏移量大于之前已提交的偏移量）。如果通道在处理消息时未执行任何异步处理，则该策略可提供“至少一次”的投递保证。 具体来说，即使较早的消息尚未处理完毕，最近一条已确认消息的偏移量也会始终被提交。 如果发生崩溃等故障，处理将在最后一次提交后重新开始，导致较早的消息永远无法成功且完全地被处理，这会表现为消息丢失。由于偏移量提交的开销较大，因此不应在高负载环境中使用此策略。不过，它能降低消息重复的风险。"
 
 msgid ""
 "`ignore` performs no commit. This strategy is the default strategy when the consumer is explicitly configured with `enable.auto.commit` to true.\n"
@@ -492,7 +492,7 @@ msgstr "一个常见的业务需求是按顺序消费和处理 Kafka 记录。Ka
 msgid ""
 "During normal operation, a Kafka consumer preserves the order of records inside each partition assigned to it.\n"
 "SmallRye Reactive Messaging keeps this order for processing, unless `@Blocking(ordered = false)` is used (see <<blocking-processing>>)."
-msgstr "在正常运行期间，Kafka 消费者会保留其所分配的每个分区中记录的顺序。SmallRye Reactive Messaging 在处理时会保持该顺序，除非使用了 `@Blocking(ordered = false)` 注解（参见 <<blocking-processing>> ）。"
+msgstr "在正常运行期间，Kafka 消费者会保留分配给其的每个分区中记录的顺序。SmallRye Reactive Messaging 在处理时会保持该顺序，除非使用了 `@Blocking(ordered = false)` 注解（参见 <<blocking-processing>> ）。"
 
 #, fuzzy
 msgid "When using `@Blocking(ordered = false)`, you can still enforce ordering guarantees with the `ordered` channel attribute:"
@@ -1113,7 +1113,7 @@ msgid ""
 "In the previous example generated price will be broadcast to both outbound channels.\n"
 "The following example selectively sends messages to multiple outgoing channels using the `Targeted` container object,\n"
 "containing key as channel name and value as message payload."
-msgstr "在上一个示例中，生成的价格将广播到两个出站通道。在下面的示例中，通过使用 `“Targeted”` 容器对象，将消息有选择地发送至多个出站通道，其中键代表通道名称，值代表消息负载。"
+msgstr "在上一个示例中，生成的价格将广播到两个出站通道。以下示例利用 `Targeted` 容器对象，将消息有选择地发送至多个出站通道，其中键（key）代表通道名称，值（value）代表消息负载。"
 
 #, fuzzy
 msgid "Note that <<serialization-autodetection,the auto-detection for Kafka serializers>> doesn't work for signatures using the `Targeted`."
@@ -1231,7 +1231,7 @@ msgid ""
 "When the reply is received the returned `Uni` is completed with the record value.\n"
 "The request send operation generates a **correlation id** and sets a header (by default `REPLY_CORRELATION_ID`),\n"
 "which it expects to be sent back in the reply record."
-msgstr "该请求方法将记录发布到出站通道的配置目标主题，并轮询一个回复主题（默认情况下为带有 `-replies` 后缀的目标主题）以获取回复记录。收到回复后，返回的 `Uni` 将填充该记录的值。 请求发送操作会生成一个 *相关性 ID* 并设置一个标头（默认为 `REPLY_CORRELATION_ID` ），该 ID 预计将在回复记录中被发回。"
+msgstr "该请求方法将记录发布到出站通道的配置目标主题，并轮询一个回复主题（默认情况下为带有 `-replies` 后缀的目标主题）以获取回复记录。收到回复后，返回的 `Uni` 将填充该记录的值。 请求发送操作会生成一个 *相关性 ID* 并设置一个标头（默认为 `REPLY_CORRELATION_ID` ），该标头预计将在回复记录中被发回。"
 
 #, fuzzy
 msgid "The replier can be implemented using a Reactive Messaging processor (see <<processing-messages>>)."
@@ -1798,15 +1798,15 @@ msgstr "还可以按通道收集指标，并以 Micrometer 仪表的形式展示
 
 #, fuzzy
 msgid "`quarkus.messaging.message.count` : The number of messages produced or received"
-msgstr "`quarkus.messaging.message.count` ：生成或接收的消息数量"
+msgstr "`quarkus.messaging.message.count` ：已发送或接收的消息数量"
 
 #, fuzzy
 msgid "`quarkus.messaging.message.acks` : The number of messages processed successfully"
-msgstr "`quarkus.messaging.message.acks` ：成功处理的消息数"
+msgstr "`quarkus.messaging.message.acks` ：成功处理的消息数量"
 
 #, fuzzy
 msgid "`quarkus.messaging.message.failures` : The number of messages processed with failures"
-msgstr "`quarkus.messaging.message.failures` ：处理失败的消息数量"
+msgstr "`quarkus.messaging.message.failures` ：处理过程中出现故障的消息数量"
 
 #, fuzzy
 msgid "`quarkus.messaging.message.duration` : The duration of the message processing."
@@ -1821,7 +1821,7 @@ msgid ""
 "The https://smallrye.io/smallrye-reactive-messaging/latest/concepts/observability/[message observation]\n"
 "depends on intercepting messages and therefore doesn't support channels consuming messages with\n"
 "a custom message type such as `IncomingKafkaRecord`, `KafkaRecord`, `IncomingKafkaRecordBatch` or `KafkaRecordBatch`."
-msgstr "link:https://smallrye.io/smallrye-reactive-messaging/latest/concepts/observability/[消息监听] 依赖于拦截消息，因此不支持使用自定义消息类型（如 `IncomingKafkaRecord` 、 `KafkaRecord` 、 `IncomingKafkaRecordBatch` 或 `KafkaRecordBatch` ）的通道来消费消息。"
+msgstr "link:https://smallrye.io/smallrye-reactive-messaging/latest/concepts/observability/[消息监听] 依赖于拦截消息，因此不支持使用自定义消息类型（如 `IncomingKafkaRecord` 、 `KafkaRecord` 、 `IncomingKafkaRecordBatch` 或 `KafkaRecordBatch` ）消费消息的通道。"
 
 #, fuzzy
 msgid ""
@@ -2004,7 +2004,7 @@ msgstr "默认情况下，内存通道会在调用者线程上分发消息，而
 msgid ""
 "The `quarkus-test-vertx` dependency provides the `@io.quarkus.test.vertx.RunOnVertxContext` annotation,\n"
 "which when used on a test method, executes the test on a Vert.x context."
-msgstr "`quarkus-test-vertx` 依赖关系提供了 `@io.quarkus.test.vertx.RunOnVertxContext` 注解，在测试方法中使用该注解时，测试将在 Vert.x 上下文中执行。"
+msgstr "`quarkus-test-vertx` 依赖项提供了 `@io.quarkus.test.vertx.RunOnVertxContext` 注解，当将其应用于测试方法时，该测试将在 Vert.x 上下文中执行。"
 
 #, fuzzy
 msgid "However, most of the other connectors handle context propagation dispatching messages on separate duplicated Vert.x contexts."
@@ -3741,7 +3741,7 @@ msgstr "将有效载荷持久化，并将该实体发送到 Kafka。"
 
 #, fuzzy
 msgid "Alternatively, you can use the `@WithTransaction` annotation to start a transaction and commit it when the method returns:"
-msgstr "或者，您可以使用 `@WithTransaction` 注解来启动事务，并在方法返回时提交该事务："
+msgstr "或者，你可以使用 `@WithTransaction` 注解来启动事务，并在方法返回时提交该事务："
 
 #, fuzzy
 msgid "Start a Hibernate Reactive transaction and commit it when the method returns."
