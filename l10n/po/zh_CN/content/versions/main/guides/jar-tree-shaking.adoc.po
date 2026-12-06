@@ -59,11 +59,13 @@ msgid ""
 "Roots include the application main class, all generated classes, classes registered for reflection or JNI access (by extensions or in `reflect-config.json` and `jni-config.json` files under `META-INF/native-image`), and service provider implementations."
 msgstr "分析首先从收集根类开始——这些类无论字节码引用如何，都必须保留。 根类包括应用程序的主类、所有生成的类、已注册用于反射或 JNI 访问的类（通过扩展，或位于 `META-INF/native-image` 目录下的 `reflect-config.json` 和 `jni-config.json` 文件中），以及服务提供者的实现类。"
 
+#. mt: deepl
+#, fuzzy
 msgid ""
 "A `reflect-config.json` or `jni-config.json` file bundled in a dependency describes what the code of that dependency accesses dynamically, so the classes it lists are roots only if a class of that dependency is reachable from other roots.\n"
 "Being listed in its own configuration does not make the dependency reachable, so the configuration of an unused dependency does not keep any classes.\n"
 "The classes are unconditional roots if the dependency is excluded from tree shaking, or if it contains no classes (e.g. an artifact bundling configuration for other libraries)."
-msgstr ""
+msgstr "依赖项中打包的 `reflect-config.json` 或 `jni-config.json` 文件描述了该依赖项的代码动态访问的内容，因此，只有当该依赖项中的某个类可从其他根类访问时，其中列出的类才被视为根类。 仅因被列在其自身的配置文件中，并不意味着该依赖项可被访问，因此未被使用的依赖项的配置中不会保留任何类。如果该依赖项被排除在树摇动之外，或者它不包含任何类（例如，一个打包了其他库配置的构建产物），则其中的类即为无条件的根类。"
 
 #. mt: deepl
 #, fuzzy
@@ -100,11 +102,13 @@ msgstr "出现在注解值和泛型类型签名中的类引用。"
 msgid "ServiceLoader / SPI"
 msgstr "ServiceLoader / SPI"
 
+#. mt: deepl
+#, fuzzy
 msgid ""
 "`ServiceLoader.load()` calls where the service interface is a compile-time constant, and implementations listed in `META-INF/services` files.\n"
 "Implementations of a JDK service interface are always kept, since JDK code is not analyzed; those of other service interfaces are kept once the interface is reachable.\n"
 "Implementations of a service interface that is not on the class path are removed, since they can never be loaded."
-msgstr ""
+msgstr "当服务接口为编译时常量，且其实现类在 `META-INF/services` 文件中列出时，会调用 `ServiceLoader.load()` 。JDK 服务接口的实现类始终会被保留，因为 JDK 代码不会被分析；而其他服务接口的实现类，只要该接口可访问，也会被保留。 对于不在类路径上的服务接口的实现，将予以移除，因为它们永远无法被加载。"
 
 #, fuzzy
 msgid "Dynamic class loading"
@@ -118,8 +122,10 @@ msgstr "`Class.forName()` 、 `ClassLoader.loadClass()` 和 `MethodHandles.Looku
 msgid "Reflection, JNI, and service provider registrations"
 msgstr "反射、JNI 和服务提供商注册"
 
+#. mt: deepl
+#, fuzzy
 msgid "Classes registered by extensions for reflection (`ReflectiveClassBuildItem`, `ReflectiveFieldBuildItem`, `ReflectiveMethodBuildItem`), JNI runtime access (`JniRuntimeAccessBuildItem`, `JniRuntimeAccessFieldBuildItem`, `JniRuntimeAccessMethodBuildItem`), and service providers (`ServiceProviderBuildItem`) are treated as root classes, see <<root-collection>>. Weak reflective registrations are excluded — they are only preserved if bytecode analysis independently reaches them — unless they are forced to be unconditional with `ForceNonWeakReflectiveClassBuildItem`. Conditional registrations (`ReflectiveClassConditionBuildItem`) are evaluated to a fixed point: a conditionally registered class becomes a root only when its condition type is reachable."
-msgstr ""
+msgstr "扩展为反射注册的类（ `ReflectiveClassBuildItem` 、 `ReflectiveFieldBuildItem` 、 `ReflectiveMethodBuildItem` ）， JNI 运行时访问（ `JniRuntimeAccessBuildItem` 、 `JniRuntimeAccessFieldBuildItem` 、 `JniRuntimeAccessMethodBuildItem` ）以及服务提供者（ `ServiceProviderBuildItem` ）所注册的类均被视为根类，详见 <<root-collection>> 。 弱反射注册会被排除——除非使用 `ForceNonWeakReflectiveClassBuildItem` 强制其为无条件，否则只有当字节码分析独立到达它们时，才会被保留。 条件注册项（ `ReflectiveClassConditionBuildItem` ）会被评估到一个固定点：只有当其条件类型可达时，条件注册的类才会成为根类。"
 
 #, fuzzy
 msgid "String constants"
@@ -153,10 +159,12 @@ msgstr "可访问类会保留其声明的成员类。这些成员类无需追踪
 msgid "Multi-release JAR entries"
 msgstr "多版本 JAR 条目"
 
+#. mt: deepl
+#, fuzzy
 msgid ""
 "`META-INF/versions/N/` entries are analyzed, picking the highest version compatible with the application's target Java version. Entries targeting newer Java versions are also preserved when they are referenced by reachable higher-version code, ensuring the JAR works correctly when run on a newer JVM (e.g., native image built with Mandrel 25 while the app was compiled with JDK 21).\n"
 "The base entries and the entries targeting older Java versions stay in the JAR but are not analyzed, so classes referenced only by them may be removed. Running the application with multi-release JAR support disabled (`-Djdk.util.jar.enableMultiRelease=false`) is therefore not supported; if such a class is needed, keep it with `quarkus.package.jar.tree-shake.keep-classes`."
-msgstr ""
+msgstr "系统会分析 `META-INF/versions/N` 中的条目，并选择与应用程序目标 Java 版本兼容的最高版本。 当目标版本更高的代码引用了针对更新版 Java 版本的条目时，这些条目也会被保留，以确保 JAR 文件在更新版 JVM 上运行时能够正常工作（例如，应用程序使用 JDK 21 编译，而本机映像使用 Mandrel 25 构建）。 基础条目和针对较旧 Java 版本的条目仍保留在 JAR 中，但不会被分析，因此仅被这些条目引用的类可能会被移除。 因此，不支持在禁用多版本 JAR 支持（ `-Djdk.util.jar.enableMultiRelease=false` ）的情况下运行应用程序；如果需要此类类，请通过 `quarkus.package.jar.tree-shake.keep-classes` 将其保留。"
 
 #, fuzzy
 msgid "JBoss Logging companions"
@@ -294,8 +302,10 @@ msgstr "当为原生构建启用树摇动时，该功能适用于传递给 `nati
 msgid "In addition to the <<root-collection,roots of all builds>>, the tree-shaker keeps the following classes when building a native executable:"
 msgstr "除了 xref:root-collection[所有构建的根节点] 外，Tree-shaker 在构建本机可执行文件时还会保留以下类："
 
+#. mt: deepl
+#, fuzzy
 msgid "GraalVM Features: `--features` arguments in `native-image.properties` files and Features registered by extensions. `native-image` loads them, so a Feature bundled in a dependency also makes the reflection and JNI configuration of that dependency apply."
-msgstr ""
+msgstr "GraalVM 功能： `native-image.properties` 文件中的 `--features` 参数以及由扩展注册的功能。 `native-image` 会加载这些功能，因此，如果某个依赖项中打包了某项功能，该依赖项的反射和 JNI 配置也会随之生效。"
 
 #. mt: deepl
 #, fuzzy
@@ -383,21 +393,29 @@ msgstr "无论可达性分析结果如何，被排除的工件中的所有类都
 msgid "Extensions can also exclude artifacts programmatically by producing a `JarTreeShakeExcludedArtifactBuildItem`."
 msgstr "扩展还可以通过创建一个 `JarTreeShakeExcludedArtifactBuildItem` 来以编程方式排除构建产物。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Keeping specific classes"
-msgstr ""
+msgstr "保留特定课程"
 
+#. mt: deepl
+#, fuzzy
 msgid "To keep individual dependency classes rather than whole artifacts, list them by their fully qualified binary names:"
-msgstr ""
+msgstr "若要保留单个依赖类而非整个工件，请按其完全限定的二进制名称列出它们："
 
+#. mt: deepl
+#, fuzzy
 msgid ""
 "Each listed class is treated as a root of the reachability analysis, so the classes it references, its supertypes and its member classes are kept as well.\n"
 "Member classes must be listed by their binary name (`Outer$Inner`), not their canonical name (`Outer.Inner`)."
-msgstr ""
+msgstr "每个列出的类都被视为可达性分析的根节点，因此它引用的类、其超类及其成员类也会被保留。成员类必须使用其二进制名称（ `Outer$Inner` ）列出，而非规范名称（ `Outer.Inner` ）。"
 
+#. mt: deepl
+#, fuzzy
 msgid ""
 "A listed class that is not a candidate for removal is reported with a warning at build time.\n"
 "This covers names not found among the runtime dependency classes, such as typos, as well as application classes and classes of excluded artifacts, which are never removed."
-msgstr ""
+msgstr "如果某个已列出的类不符合移除条件，则会在构建时报告一条警告。这包括在运行时依赖类中未找到的名称（例如拼写错误），以及应用程序类和被排除的构建产物中的类——这些类永远不会被移除。"
 
 #, fuzzy
 msgid "Limitations"
@@ -448,11 +466,15 @@ msgstr "如果在启用树形抖动后，您的应用程序在运行时抛出了
 msgid "Disable tree-shaking by setting `quarkus.package.jar.tree-shake.mode=none` to verify the issue goes away."
 msgstr "通过将 `quarkus.package.jar.tree-shake.mode` 设置为 `none` 来禁用树摇动功能，以验证该问题是否已解决。"
 
+#. mt: deepl
+#, fuzzy
 msgid "If it does, keep the missing class, which also keeps the classes it references:"
-msgstr ""
+msgstr "如果是这样，请保留缺失的类，这样也能保留它所引用的类："
 
+#. mt: deepl
+#, fuzzy
 msgid "If more classes from the same artifact turn out to be missing, exclude the whole artifact from tree-shaking instead:"
-msgstr ""
+msgstr "如果发现同一件工件中还有更多类缺失，则应将整个工件从树摇动中排除："
 
 #, fuzzy
 msgid "Please also report the issue so the analysis can be improved."

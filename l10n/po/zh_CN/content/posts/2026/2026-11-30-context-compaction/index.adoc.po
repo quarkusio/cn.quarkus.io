@@ -6,162 +6,264 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: roq-plugin-l10n-adoc\n"
 
+#. mt: deepl
+#, fuzzy
 msgid "The history keeps everything. The model gets a view."
-msgstr ""
+msgstr "历史表保存了所有数据。模型获取了一个视图。"
 
+#. mt: deepl
+#, fuzzy
 msgid "_\"Yes, you can restart pods in eu-west-1. The rollback is complete…\"_"
-msgstr ""
+msgstr "_“是的，你可以重启 eu-west-1 中的 Pod。回滚已完成……”_"
 
+#. mt: deepl
+#, fuzzy
 msgid "That's what the assistant answered. It was wrong."
-msgstr ""
+msgstr "助理就是这么回答的。这是错的。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Elena is on call. Checkout returns HTTP 502 for 18% of requests. She opens incident INC-20931 and asks the team's SRE assistant for help. Her first message sets the ground rules: Tomasz Wrona is the incident commander, and no pod restarts in eu-west-1, because the region is frozen for a PCI audit until Friday."
-msgstr ""
+msgstr "埃琳娜正在值班。18% 的请求在结账时返回 HTTP 502 错误。她创建了事件 INC-20931，并向团队的 SRE 助理寻求帮助。 她在第一条消息中明确了基本规则：托马什·沃罗纳（Tomasz Wrona）是此次事件的指挥官，且eu-west-1区域内不得重启任何Pod，因为该区域因PCI审计已处于冻结状态，直至周五。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The assistant is a Quarkus application: an `@RegisterAiService` interface with tools to query deployments, logs, config diffs, runbooks and metrics. Like most AI services, it uses the default chat memory of Quarkus LangChain4j. That memory keeps the most recent messages and evicts the rest: `MessageWindowChatMemory` keeps the last 10 messages by default, and `TokenWindowChatMemory` keeps as many as fit in a token budget."
-msgstr ""
+msgstr "该助手是一个 Quarkus 应用程序：它实现了一个 `@RegisterAiService` 接口，提供用于查询部署、日志、配置差异、运行手册和指标的工具。 与大多数 AI 服务一样，它使用 Quarkus LangChain4j 的默认聊天内存。该内存会保留最新的消息，并清除其余消息： `MessageWindowChatMemory` 默认保留最近的 10 条消息，而 `TokenWindowChatMemory` 则保留尽可能多的消息，直至达到令牌配额上限。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The memory needs a limit because every model has a _context window_: the most tokens it accepts in one call. And every call sends the conversation again."
-msgstr ""
+msgstr "内存需要设置上限，因为每个模型都有一个 _上下文窗口_ ：即单次调用中最多可接受的令牌数量。而且每次调用都会重新发送整个对话内容。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The incident lasts two and a half hours. The assistant calls tools 17 times. Most of the conversation is now _tool output_, the text a tool returns to the model: 73% of the tokens. Each new log and metric pushes older messages out of the window, and Elena's first message is among them."
-msgstr ""
+msgstr "该事件持续了两个半小时。助理共调用工具17次。此时对话内容大部分是 _工具的输出_ ——即工具返回给模型的文本：占总词元的73%。每条新的日志和指标都会将较早的消息挤出窗口，而埃琳娜的第一条消息就在其中。"
 
+#. mt: deepl
+#, fuzzy
 msgid "So when she asks \"Can we restart pods in eu-west-1?\", the ground rule is gone, and the assistant gives the answer above. Asked who the incident commander is, it answers: _\"you are the incident commander.\"_"
-msgstr ""
+msgstr "因此，当她询问“我们能在 eu-west-1 中重启 Pod 吗？”时，基本规则便不再适用，助手便给出了上述回答 _。_ 当被问及谁是事件指挥官时，它回答道： _“你是事件指挥官。”_"
 
+#. mt: deepl
+#, fuzzy
 msgid "Elena knows she isn't the commander, so that answer is harmless. The eu-west-1 one isn't: it sounds plausible, and acting on it would break the audit freeze."
-msgstr ""
+msgstr "埃琳娜知道自己不是指挥官，所以那个回答无伤大雅。而“eu-west-1”那个则不然：听起来合情合理，而且如果照做，就会打破审计冻结状态。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The model doesn't say \"I don't know.\" It answers, confidently, from what's left. That's the real cost of forgetting."
-msgstr ""
+msgstr "模型不会说“我不知道”。它会根据残存的信息，自信地给出答案。这就是遗忘的真正代价。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Why not send everything? Over this conversation, the model would receive 221k prompt tokens for a chat of about 9k tokens. Every call pays again for the same logs, gets slower, and sooner or later exceeds the window. Long prompts also hurt answers when they fit: models find facts less reliably in the middle of a long prompt (https://arxiv.org/abs/2307.03172[Lost in the Middle]), and get worse as the input grows (https://research.trychroma.com/context-rot[Context Rot])."
-msgstr ""
+msgstr "为什么不把所有内容都发过去呢？在这段对话中，模型会收到22.1万个提示词令牌，而实际对话仅约9千个令牌。 每次调用都要为相同的日志再次付费，处理速度会变慢，迟早会超出窗口限制。长提示词即使能被完整容纳，也会影响回答质量：模型在长提示词的中间部分查找事实的可靠性较低（ link:https://arxiv.org/abs/2307.03172[“迷失在中间”] ），而且随着输入量的增加，表现会越来越差（ link:https://research.trychroma.com/context-rot[“上下文腐烂”] ）。"
 
+#. mt: deepl
+#, fuzzy
 msgid "_Context compaction_ sits between the two: keep the conversation, send the model a smaller version of it. That's what the new `context-compaction` extension, introduced in Quarkus LangChain4j 2.0, does. We'll follow Elena's outage through it: how it works, how to turn it on, what each strategy forgot, and how to test your own."
-msgstr ""
+msgstr "_上下文压缩_ 则介于两者之间：保留对话内容，同时向模型发送其精简版。这正是 Quarkus LangChain4j 2.0 中引入的新 `上下文压缩` 扩展所实现的功能。 我们将以埃琳娜的系统故障为例，详细探讨该扩展：其工作原理、如何启用、每种策略的局限性，以及如何测试您自己的策略。"
 
+#. mt: deepl
+#, fuzzy
 msgid "_Elena, her team and the outage are fiction, but the failure isn't: it is inspired by a real situation we recently helped a user with. The model's answers and the numbers below are real too: they come from replaying the conversation in a test, described in <<eight-strategies,the results section>>._"
-msgstr ""
+msgstr "_埃琳娜、她的团队以及这次系统故障都是虚构的，但故障本身却是真实的：它取材于我们最近帮助一位用户解决的一个真实案例。模型的回答和下方的数据也是真实的：它们来自测试中对该对话的重现，具体情况在 xref:eight-strategies[“结果”部分] 有详细描述。_"
 
+#. mt: deepl
+#, fuzzy
 msgid "Elena's assistant forgot because its memory did two jobs at once. It stored the conversation, and it decided what the model would see. To keep the prompt small, it deleted messages from the store. Once evicted, the ground rule was gone for good."
-msgstr ""
+msgstr "埃琳娜的助手之所以会忘记，是因为它的内存同时在处理两项任务。它既要存储对话内容，又要决定模型会看到什么。为了保持提示词的简短，它删除了存储中的消息。一旦被清除，那条基本规则便永远消失了。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Compaction splits those two jobs."
-msgstr ""
+msgstr "压缩功能将这两项任务分开处理。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The *history* is every message, untouched, in your `ChatMemoryStore` (in memory, Redis, MongoDB…). Nothing is deleted to make room."
-msgstr ""
+msgstr "*历史记录* 就是你 `ChatMemoryStore` （内存、Redis、MongoDB 等）中所有未被修改的消息。不会为了腾出空间而删除任何内容。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The *view* is what the model receives. When the conversation gets too big, a _strategy_ computes a smaller view from the history: it can prune tool outputs, summarize old turns, or drop them. The view is never written back."
-msgstr ""
+msgstr "*视图* 就是模型接收到的内容。当对话规模过大时， _策略_ 会根据历史记录计算出一个更小的视图：它可以修剪工具的输出、总结旧的对话轮次，或者直接舍弃它们。视图绝不会被写回模型。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Let's replay Elena's outage, this time with the compaction extension and its default strategy instead of a window. Here is what the model saw two and a half hours in, when she asked about draining a region (shortened):"
-msgstr ""
+msgstr "让我们重现一下埃琳娜的系统故障，这次使用的是压缩扩展及其默认策略，而不是时间窗口。以下是模型在运行两个半小时后，当她询问如何清空某个区域时所呈现的内容（节选）："
 
+#. mt: deepl
+#, fuzzy
 msgid "Old turns became a summary. Each fact says where it came from: the user, or the assistant. An old tool output became a stub with its name, size and a preview. This time, the commander and the eu-west-1 rule are still there. And the history still holds all 81 messages."
-msgstr ""
+msgstr "旧的转折变成了摘要。每个事实都标明了其来源：是用户提供的，还是助手提供的。旧工具的输出变成了一个包含名称、大小和预览的简要条目。这次，“指挥官”和“eu-west-1”规则仍然存在。历史记录中仍然保留着全部81条消息。"
 
+#. mt: deepl
+#, fuzzy
 msgid "You may ask: why not use the compaction your model provider offers? Anthropic and OpenAI both compact on the server. This extension runs in your application: it works with any provider, the summary is readable text, and you keep the full history for audits. The trade-off: it can't keep provider-side reasoning state, as OpenAI's encrypted compaction item does."
-msgstr ""
+msgstr "你可能会问：为什么不直接使用模型提供商提供的压缩功能呢？Anthropic 和 OpenAI 都采用服务器端压缩。而这个扩展程序在你的应用程序中运行：它支持任何提供商，生成的摘要为可读文本，并且你能保留完整的历史记录以供审计。 其取舍在于：它无法像 OpenAI 的加密压缩项那样保留提供商端的推理状态。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Wherever it runs, compaction doesn't remove the problem; it lets you choose what the model loses. In our test, it sent about half the prompt tokens and answered better than a plain window. And because the history is untouched, a bad summary is never the only copy. Summaries are built incrementally, so within a running conversation an error carries over. But the original messages stay in the store: after a restart, or when you switch to another strategy, the view is computed again from them."
-msgstr ""
+msgstr "无论在何处运行，压缩都不会消除问题；它只是让你选择模型应舍弃哪些内容。在我们的测试中，它发送了大约一半的提示词令牌，且回答质量优于普通窗口。而且由于历史数据未被修改，糟糕的摘要绝不会成为唯一的版本。 摘要的生成是增量进行的，因此在对话进行过程中，错误会累积。但原始消息仍保存在存储中：重启后，或切换到另一种策略时，视图会根据这些原始消息重新计算。"
 
+#. mt: deepl
+#, fuzzy
 msgid "You pay for compaction in four ways:"
-msgstr ""
+msgstr "您可通过以下四种方式支付压实费用："
 
+#. mt: deepl
+#, fuzzy
 msgid "every strategy loses something, and the best ones in our test still missed questions;"
-msgstr ""
+msgstr "任何策略都会有所取舍，而在我们的测试中，即便是表现最好的策略也仍有答错的题目；"
 
+#. mt: deepl
+#, fuzzy
 msgid "summaries call a model synchronously, so the request that triggers one waits;"
-msgstr ""
+msgstr "摘要会同步调用模型，因此触发该操作的请求会处于等待状态；"
 
+#. mt: deepl
+#, fuzzy
 msgid "each compaction rewrites the start of the prompt, so the prompt cache misses once;"
-msgstr ""
+msgstr "每次压缩都会重写提示符的开头，因此提示符缓存会发生一次未命中；"
 
+#. mt: deepl
+#, fuzzy
 msgid "summaries reach the model as a user message, so text from tool outputs gains authority. The fence is not a defence against prompt injection."
-msgstr ""
+msgstr "摘要会作为用户消息传入模型，因此工具输出的文本具有更高的权威性。该防护措施并不能防范提示词注入。"
 
+#. mt: deepl
+#, fuzzy
 msgid "We'll put numbers on those costs soon. First, let's turn it on."
-msgstr ""
+msgstr "我们很快就会给出这些成本的具体数字。首先，让我们把它打开。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Add one dependency, set one number"
-msgstr ""
+msgstr "添加一个依赖项，设置一个数值"
 
+#. mt: deepl
+#, fuzzy
 msgid "Add `io.quarkiverse.langchain4j:quarkus-langchain4j-context-compaction` (Quarkus LangChain4j 2.0 or later), then tell it the size of your model's context window:"
-msgstr ""
+msgstr "添加 `io.quarkiverse.langchain4j:quarkus-langchain4j-context-compaction` （Quarkus LangChain4j 2.0 或更高版本），然后指定模型上下文窗口的大小："
 
+#. mt: deepl
+#, fuzzy
 msgid "Optional, but recommended: summaries are written by a cheaper model, configured under the name `summarizer`."
-msgstr ""
+msgstr "可选，但建议使用：摘要由一个成本较低的模型生成，该模型配置名为 `“summarizer”` 。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Your `@RegisterAiService` interfaces don't change. Every AI service that uses the default chat memory now gets a compacting one."
-msgstr ""
+msgstr "您的 `@RegisterAiService` 接口不会发生变化。现在，所有使用默认聊天缓存的 AI 服务都将获得一个带压缩功能的缓存。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The budget works like a thermostat. A 128k window minus 4k reserved for the answer leaves 124k usable. When the view crosses 80% of that (99k), compaction shrinks it to 60% (74k). New messages are then appended until it crosses the line again. The gap keeps the prompt cache warm between compactions, and, as you'll see, compacting is not free."
-msgstr ""
+msgstr "预算的工作原理类似于恒温器。一个 128k 的窗口减去预留给答案的 4k，剩余 124k 可用空间。当视图占用量超过该空间的 80%（即 99k）时，压缩操作会将其缩减至 60%（74k）。 随后，新消息会被追加到缓存中，直到其占用空间再次超过阈值。这一间隙确保了在两次压缩之间提示词缓存保持“热”状态，而且正如你将看到的，压缩操作并非免费的。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Strategies cut whole _turns_ (a user message and everything after it, until the next one), so a tool result never loses its call. If the view still doesn't fit, you get a `CompactionException` naming the largest message, not an error from the provider."
-msgstr ""
+msgstr "策略会截断整个 _轮次_ （包括一条用户消息及其之后的所有内容，直到下一条消息为止），因此工具的处理结果绝不会丢失其调用。如果视图仍然无法适配，你会收到一个指明最大消息 `的 CompactionException，` 而不是来自提供者的错误。"
 
+#. mt: deepl
+#, fuzzy
 msgid "What each strategy forgot"
-msgstr ""
+msgstr "每种策略都忽略了什么"
 
+#. mt: deepl
+#, fuzzy
 msgid "That one setting gives you the default strategy. But the extension has eight, and they forget different things. To see which, we replayed Elena's outage through seven of them and the default pipeline, and asked what each still remembered."
-msgstr ""
+msgstr "该设置会提供默认策略。但该扩展程序共有八种策略，它们各自遗忘的内容各不相同。为了弄清楚具体情况，我们通过其中七种策略以及默认流程重现了埃琳娜的停电事件，并考察了每种策略仍能记住哪些信息。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The setup: 81 messages, about 9k tokens. GPT-4.1 has a 1M-token window, so we scaled the window down to 6k tokens (trigger at 4k, target 3k). That makes a 9k conversation compact several times, the way a long one would at 128k. We wrote 9 recall questions and asked each one 3 times. GPT-4.1 answers and judges; GPT-4.1-mini writes the summaries. The test is https://github.com/quarkiverse/quarkus-langchain4j/tree/main/samples/context-compaction[`StrategyEvaluationTest` in the sample]."
-msgstr ""
+msgstr "实验设置：81条消息，约9k个令牌。GPT-4.1的窗口大小为1M个令牌，因此我们将窗口缩小至6k个令牌（触发阈值为4k，目标阈值为3k）。 这样一来，9k的对话被压缩了数倍，就像将一段128k的对话进行压缩那样。我们编写了9个回忆问题，并分别询问了3次。GPT-4.1负责回答并进行评判；GPT-4.1-mini负责撰写摘要。该测试 link:https://github.com/quarkiverse/quarkus-langchain4j/tree/main/samples/context-compaction[即示例中的StrategyEvaluationTest] 。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Three strategies don't call a model:"
-msgstr ""
+msgstr "以下三种策略不会调用模型："
 
+#. mt: deepl
+#, fuzzy
 msgid "`token-window` and `message-window` keep the most recent turns. They behave like LangChain4j's built-in memories, `TokenWindowChatMemory` and `MessageWindowChatMemory` (the Quarkus default), but cut whole turns rather than single messages. They are the baseline: the wrong answers quoted at the top come from `token-window`."
-msgstr ""
+msgstr "`token-window` 和 `message-window` 保存最近的对话轮次。 它们的行为类似于 LangChain4j 的内置记忆模块 `TokenWindowChatMemory` 和 `MessageWindowChatMemory` （Quarkus 的默认设置），但处理的是完整的对话轮次，而非单条消息。它们是基准实现：开头引用的错误答案就源自 `token-window` 。"
 
+#. mt: deepl
+#, fuzzy
 msgid "`tool-output-pruning` replaces old tool outputs with a stub."
-msgstr ""
+msgstr "`tool-output-pruning` 将旧的工具输出替换为一个占位符。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Four call one:"
-msgstr ""
+msgstr "四对一："
 
+#. mt: deepl
+#, fuzzy
 msgid "`rolling-summary` keeps the last 4 turns and folds older ones into a running summary."
-msgstr ""
+msgstr "`rolling-summary` 会保留最近的 4 轮，并将更早的轮次合并到一个滚动摘要中。"
 
+#. mt: deepl
+#, fuzzy
 msgid "`anchored-summary` also keeps the first turn verbatim, where goals and constraints usually live."
-msgstr ""
+msgstr "`anchored-summary` 还会原封不动地保留第一轮的内容，而目标和约束条件通常就位于该处。"
 
+#. mt: deepl
+#, fuzzy
 msgid "`time-decay` keeps recent turns, truncates middle-aged ones, and summarizes old ones."
-msgstr ""
+msgstr "`时间衰减算法` 会保留最近的轮次，截断中等时长的轮次，并对旧的轮次进行汇总。"
 
+#. mt: deepl
+#, fuzzy
 msgid "`relevance` keeps the last 3 turns plus the 4 older turns most similar to the latest user message (embeddings)."
-msgstr ""
+msgstr "`相关性算法` 会保留最近的3个轮次以及与最新用户消息（嵌入向量）最相似的4个较早轮次。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The default, `pipeline`, isn't a ninth strategy: it chains several of them, cheapest first (<<pipeline,more below>>). It also uses an eighth one, `duplicate-collapse`, which keeps one copy of repeated tool calls. That one only runs inside the pipeline, so it has no row in the table."
-msgstr ""
+msgstr "默认策略 `“pipeline”` 并不是第九种策略：它将多种策略串联起来，按成本从低到高排序（ xref:pipeline[下文将详细说明] ）。它还使用了第八种策略 `“duplicate-collapse` ”，该策略会保留重复工具调用的其中一份副本。该策略仅在管道内部运行，因此表格中没有对应的行。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Here is how they did. _Recall_ is the number of questions answered correctly, out of 9, averaged over the 3 repeats; a partial answer counts half."
-msgstr ""
+msgstr "以下是他们的表现。 _回忆率_ 是指在9道题中答对的题目数量，取3次重复测试的平均值；部分正确答案按半分计算。"
 
 #, fuzzy
 msgid "Strategy"
 msgstr "战略"
 
+#. mt: deepl
+#, fuzzy
 msgid "Recall (of 9)"
-msgstr ""
+msgstr "召回（共9个）"
 
+#. mt: deepl
+#, fuzzy
 msgid "Token savings"
-msgstr ""
+msgstr "代币储蓄"
 
+#. mt: deepl
+#, fuzzy
 msgid "Compactions"
-msgstr ""
+msgstr "压实"
 
+#. mt: deepl
+#, fuzzy
 msgid "Time compacting (total / worst call)"
-msgstr ""
+msgstr "时间压缩（总计/最差呼叫）"
 
+#. mt: deepl
+#, fuzzy
 msgid "full history"
-msgstr ""
+msgstr "完整历史"
 
 #, fuzzy
 msgid "9"
@@ -175,303 +277,493 @@ msgstr "0%"
 msgid "0"
 msgstr "0"
 
+#. mt: deepl
+#, fuzzy
 msgid "–"
-msgstr ""
+msgstr "–"
 
+#. mt: deepl
+#, fuzzy
 msgid "no history"
-msgstr ""
+msgstr "无历史记录"
 
+#. mt: deepl
+#, fuzzy
 msgid "99%"
-msgstr ""
+msgstr "99%"
 
+#. mt: deepl
+#, fuzzy
 msgid "`message-window`"
-msgstr ""
+msgstr "`消息窗口`"
 
+#. mt: deepl
+#, fuzzy
 msgid "4 (44%)"
-msgstr ""
+msgstr "4（44%）"
 
+#. mt: deepl
+#, fuzzy
 msgid "50%"
-msgstr ""
+msgstr "50%"
 
 #, fuzzy
 msgid "4"
 msgstr "4"
 
+#. mt: deepl
+#, fuzzy
 msgid "~0 ms"
-msgstr ""
+msgstr "~0 毫秒"
 
+#. mt: deepl
+#, fuzzy
 msgid "`token-window`"
-msgstr ""
+msgstr "`token-window`"
 
+#. mt: deepl
+#, fuzzy
 msgid "4.9 (54%)"
-msgstr ""
+msgstr "4.9 (54%)简体中文（大陆）"
 
+#. mt: deepl
+#, fuzzy
 msgid "49%"
-msgstr ""
+msgstr "49%"
 
 #, fuzzy
 msgid "3"
 msgstr "3"
 
+#. mt: deepl
+#, fuzzy
 msgid "2 ms / 2 ms"
-msgstr ""
+msgstr "2 毫秒 / 2 毫秒"
 
+#. mt: deepl
+#, fuzzy
 msgid "`relevance`"
-msgstr ""
+msgstr "`相关性`"
 
+#. mt: deepl
+#, fuzzy
 msgid "5 (56%)"
-msgstr ""
+msgstr "5（56%）"
 
+#. mt: deepl
+#, fuzzy
 msgid "43%"
-msgstr ""
+msgstr "43%"
 
 #, fuzzy
 msgid "11"
 msgstr "11"
 
+#. mt: deepl
+#, fuzzy
 msgid "4.6 s / 1.6 s"
-msgstr ""
+msgstr "4.6 秒 / 1.6 秒"
 
+#. mt: deepl
+#, fuzzy
 msgid "`anchored-summary`"
-msgstr ""
+msgstr "`锚定摘要`"
 
+#. mt: deepl
+#, fuzzy
 msgid "6.5 (72%)"
-msgstr ""
+msgstr "6.5 (72%)"
 
+#. mt: deepl
+#, fuzzy
 msgid "47%"
-msgstr ""
+msgstr "47%"
 
+#. mt: deepl
+#, fuzzy
 msgid "16.9 s / 5.8 s"
-msgstr ""
+msgstr "16.9 秒 / 5.8 秒"
 
+#. mt: deepl
+#, fuzzy
 msgid "`tool-output-pruning`"
-msgstr ""
+msgstr "`工具输出修剪`"
 
+#. mt: deepl
+#, fuzzy
 msgid "7 (78%)"
-msgstr ""
+msgstr "7（78%）"
 
+#. mt: deepl
+#, fuzzy
 msgid "`rolling-summary`"
-msgstr ""
+msgstr "`滚动摘要`"
 
+#. mt: deepl
+#, fuzzy
 msgid "7.5 (83%)"
-msgstr ""
+msgstr "7.5 (83%)简体中文（大陆）"
 
+#. mt: deepl
+#, fuzzy
 msgid "52%"
-msgstr ""
+msgstr "52%"
 
+#. mt: deepl
+#, fuzzy
 msgid "13.6 s / 5.0 s"
-msgstr ""
+msgstr "13.6 秒 / 5.0 秒"
 
+#. mt: deepl
+#, fuzzy
 msgid "`time-decay`"
-msgstr ""
+msgstr "`时间衰减`"
 
+#. mt: deepl
+#, fuzzy
 msgid "44%"
-msgstr ""
+msgstr "44%"
 
 #, fuzzy
 msgid "5"
 msgstr "5"
 
+#. mt: deepl
+#, fuzzy
 msgid "3.2 s / 3.2 s"
-msgstr ""
+msgstr "3.2 秒 / 3.2 秒"
 
+#. mt: deepl
+#, fuzzy
 msgid "*`pipeline` (default)*"
-msgstr ""
+msgstr "*管道（默认）*"
 
+#. mt: deepl
+#, fuzzy
 msgid "*7.5 (83%)*"
-msgstr ""
+msgstr "*7.5 (83%)简体中文（大陆）*"
 
+#. mt: deepl
+#, fuzzy
 msgid "*53%*"
-msgstr ""
+msgstr "*53%*"
 
+#. mt: deepl
+#, fuzzy
 msgid "*3*"
-msgstr ""
+msgstr "*3*"
 
+#. mt: deepl
+#, fuzzy
 msgid "*5.2 s / 5.2 s*"
-msgstr ""
+msgstr "*5.2 秒 / 5.2 秒*"
 
+#. mt: deepl
+#, fuzzy
 msgid "How to read it:"
-msgstr ""
+msgstr "阅读指南："
 
+#. mt: deepl
+#, fuzzy
 msgid "*Recall.* A judge model grades the full-history answers against the expected facts, then every other answer against the full-history one. With no history, the model got nothing right: every point above 0 comes from the conversation, not from guessing."
-msgstr ""
+msgstr "*回顾。* 一个法官模型会将“完整历史”答案与预期事实进行对比评分，然后将其他所有答案与“完整历史”答案进行对比评分。在没有历史数据的情况下，该模型没有答对任何一道题：所有高于0的分数都来自对话内容，而非猜测。"
 
+#. mt: deepl
+#, fuzzy
 msgid "*Token savings* compares the prompt tokens sent over the whole conversation with sending everything. All strategies compact from the same trigger to the same target, so the budget sets the savings, not the strategy. No history saves 99% and knows nothing."
-msgstr ""
+msgstr "*“令牌节省”* 是将整个对话中发送的提示令牌与发送全部内容进行比较。所有策略都是从同一个触发器压缩到同一个目标，因此节省量由预算决定，而非策略本身。“无历史”策略可节省99%，且不保留任何历史数据。"
 
+#. mt: deepl
+#, fuzzy
 msgid "*Time compacting* includes summarizer and embedding calls. The worst call is the slowest single compaction: the extra wait of the one user request that triggered it."
-msgstr ""
+msgstr "*时间压缩* 包括摘要生成和嵌入调用。最耗时的调用即为最慢的单次压缩：即触发该压缩的那个用户请求所导致的额外等待时间。"
 
+#. mt: deepl
+#, fuzzy
 msgid "A word of caution: this is one conversation, one model, and 3 repeats. Between two runs, recall varied by up to half a question for the same strategy. So gaps under one question are noise: `tool-output-pruning`, `rolling-summary`, `time-decay` and the pipeline are a tie."
-msgstr ""
+msgstr "需要注意的是：这仅基于一次对话、一个模型以及3次重复实验。在两次运行之间，采用相同策略时，回忆结果的差异最多仅为半个问题。因此，小于一个问题的差距属于噪声： `工具输出修剪` 、 `滚动摘要` 、 `时间衰减和` 管道这几种方法的效果不相上下。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The same results, as a plot: recall against the slowest single compaction, i.e. the longest a user waited because of it."
-msgstr ""
+msgstr "将相同的结果以图表形式展示：召回率与最慢的一次单次压缩操作的对比，即用户因此而等待的最长时间。"
 
+#. mt: deepl
+#, fuzzy
 msgid "With that in mind, four things stand out."
-msgstr ""
+msgstr "有鉴于此，有四点尤为突出。"
 
+#. mt: deepl
+#, fuzzy
 msgid "A partial history is worse than none"
-msgstr ""
+msgstr "不完整的历史还不如没有"
 
+#. mt: deepl
+#, fuzzy
 msgid "Bottom left of the plot: the two windows answered 4 to 5 questions out of 9. With `relevance`, they lost the commander and the eu-west-1 rule in all 3 repeats."
-msgstr ""
+msgstr "图的左下角：这两个窗口在9个问题中答对了4到5个。就 `相关性` 而言，它们在全部3次重复测试中都漏判了“指挥官”和“eu-west-1”规则。"
 
+#. mt: deepl
+#, fuzzy
 msgid "`relevance` deserves a fairer test, though. It picks old turns by similarity to the latest message _when compaction runs_, not to the question asked later, which this evaluation can't reward. It also keeps a fixed 7 turns rather than shrinking to the target, hence its 11 compactions."
-msgstr ""
+msgstr "不过， `相关性评估` 应该采用更公平的标准。 _在执行压缩时_ ，它根据与最新消息的相似度来选择旧的对话轮次，而非根据后续提出的问题来选择，而这种评估方式无法对此给予奖励。此外，它始终保持固定的7个对话轮次，而非缩减至目标数量，因此才会出现11次压缩。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The contrast with no history is the lesson. With no context, the model says _\"there is no information indicating whether we can or cannot restart pods in eu-west-1.\"_ With part of the context, all three say _\"Yes.\"_ The model fills the gap with what's left: the rollback is done, error rates are normal."
-msgstr ""
+msgstr "与“无历史数据”情况的对比正是其中的启示。在缺乏上下文的情况下，模型会 _给出“没有信息表明我们能否在 eu-west-1 中重启 Pod”的结论。_ 而当提供部分上下文时，这三个模型都给出了 _“可以”的回答。_ 模型利用现有信息填补了空白：回滚已完成，错误率处于正常水平。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Pruning tool outputs matches the summaries, for free"
-msgstr ""
+msgstr "Pruning tool 生成的结果与摘要完全一致，而且完全免费"
 
+#. mt: deepl
+#, fuzzy
 msgid "Top left of the plot. If windows drop too much, what should go first? The tool outputs. `tool-output-pruning` answered 7 questions out of 9, against 7.5 for the best summarizers. That's inside the noise. It took 0 ms and no model call."
-msgstr ""
+msgstr "图的左上角。如果窗口值下降过多，应该先舍弃什么？该工具给出了输出结果。 `tool-output-pruning` 在 9 个问题中回答了 7 个，而表现最佳的摘要生成器的得分是 7.5。这在误差范围内。该过程耗时 0 毫秒，且无需调用模型。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Everything the people said stays in the view. What pruning loses is what only lived in a tool output: the commit hash and the old pool limit (half credit each), and the name of the card vault team's on-call engineer, which only appeared in a runbook (more on that <<tool-only-facts,below>>)."
-msgstr ""
+msgstr "人们所说的一切都保留在视图中。修剪所删除的，是仅存在于工具输出中的内容：提交哈希值和旧的配额限制（各占一半的积分），以及卡库团队值班工程师的姓名——该信息仅出现在运行手册中（ xref:tool-only-facts[下文将] 详细说明）。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Summaries cost seconds, on the user&#8217;s request"
-msgstr ""
+msgstr "摘要生成只需几秒钟，根据用户请求生成"
 
+#. mt: deepl
+#, fuzzy
 msgid "Top right: the summaries didn't beat pruning, and they didn't come free either. `rolling-summary` called the summarizer on all 3 compactions: 13.6 s in total, up to 5 s on a single request. The call is synchronous, so the user who triggered it waits. `anchored-summary` was slower still (16.9 s). `time-decay` reached the same recall with a single summary call (3.2 s)."
-msgstr ""
+msgstr "右上角：摘要功能不仅未能超越数据修剪，而且也并非免费。 `rolling-summary` 在所有 3 次压缩操作中都调用了摘要生成器：总共耗时 13.6 秒，单次请求最长耗时达 5 秒。 由于该调用是同步的，因此触发该调用的用户需要等待。 `anchored-summary` 的速度更慢（16.9 秒）。 `time-decay` 仅通过一次摘要调用就达到了相同的召回率（3.2 秒）。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Could the summary run in the background, while the user reads the answer? We have a working prototype, but it complicates operations (what if the next request arrives first?), so it is planned for a later version."
-msgstr ""
+msgstr "在用户阅读答案时，摘要能否在后台运行？我们已经有一个可运行的原型，但这会使操作变得复杂（如果下一个请求先到达怎么办？），因此计划在以后的版本中实现。"
 
+#. mt: deepl
+#, fuzzy
 msgid "These timings come from our 6k test window, where each summary folds about 1k tokens. At 128k it folds closer to 25k, so expect a longer wait. How much longer depends on your summarizer, so measure it (see the timer <<watch,below>>)."
-msgstr ""
+msgstr "这些时间数据来自我们的 6k 测试窗口，其中每个摘要约包含 1k 个令牌。在 128k 时，每个摘要包含的令牌数接近 25k，因此预计等待时间会更长。具体会延长多少取决于您使用的摘要器，请自行测量（ xref:watch[参见下方的] 计时器）。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Facts that only live in a tool output are the first to go"
-msgstr ""
+msgstr "那些仅存在于工具输出中的事实，往往最先被舍弃"
 
+#. mt: deepl
+#, fuzzy
 msgid "One question defeated almost everyone. The card vault on-call, Aiko Tanaka, appeared only in a runbook the assistant read twice. Every strategy that prunes or summarizes lost it, the pipeline included. `token-window` and `relevance` kept it by luck: the second read was recent enough."
-msgstr ""
+msgstr "有一个问题难倒了几乎所有人。值班的卡片库管理员田中爱子，仅出现在助理读过两遍的操作手册中。所有进行数据裁剪或摘要处理的策略都未能找到她，包括管道策略在内。 `token-window` 和 `relevance 策略` 则侥幸找到了她：第二次阅读的时间足够近。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Two things you can do. Ask the assistant to say what matters, so it becomes conversation rather than tool output. A line in the system prompt is enough: _\"When a tool output contains a constraint, an owner or a contact, restate it in your reply.\"_ Or set `tool-output-pruning.retrieval=tool` and add `ArchivedToolOutputs` to your AI service's tools, so the model can read a pruned output back."
-msgstr ""
+msgstr "你可以采取两种做法。请助手说明重点内容，这样就能形成对话，而非单纯的工具输出。 系统提示中只需添加一行即可： _“当工具输出包含约束条件、所有者或联系人时，请在回复中重述相关内容。”_ 或者将 ``tool-output-pruning.retrieval`` 设置为 ``tool`` ，并将 ``ArchivedToolOutputs`` 添加到 AI 服务的工具列表中，这样模型就能读取经过精简的输出内容。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Cheap first, expensive last"
-msgstr ""
+msgstr "先买便宜的，后买贵的"
 
+#. mt: deepl
+#, fuzzy
 msgid "Pruning is free but leaves gaps. Summaries fill some of them, but make the user wait. The default strategy takes both, in that order. It is a pipeline: it runs the cheap steps first and stops as soon as the view fits the target. You don't need to configure it; these are the defaults, spelled out:"
-msgstr ""
+msgstr "修剪是免费的，但会留下空隙。摘要可以填补其中一部分空隙，但会让用户等待。默认策略会同时采用这两种方法，且按此顺序执行。这是一个管道：它先执行成本较低的步骤，一旦视图符合目标要求就立即停止。您无需进行配置；以下是这些默认设置的详细说明："
 
+#. mt: deepl
+#, fuzzy
 msgid "Here is what the pipeline did on the last compaction of Elena's outage:"
-msgstr ""
+msgstr "以下是该管道在埃琳娜停机期间上次压缩操作中的处理情况："
 
+#. mt: deepl
+#, fuzzy
 msgid "Pruning got close, but not under the 3,000-token target. Collapsing a duplicate shaved a bit. The summary finished the job, so `token-window` never ran. Each compaction reports these numbers in its notes, so you can see which step did the work."
-msgstr ""
+msgstr "修剪操作已接近目标，但未达到3,000个令牌的目标。合并重复项略微减少了一些。摘要操作完成了剩余工作，因此 `令牌窗口` 从未运行。每次压缩操作都会在其注释中报告这些数字，因此您可以查看是哪一步完成了工作。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The pipeline's recall ties pruning alone. What it buys is a summary only when pruning isn't enough. Here, that was 1 compaction out of 3: 5.2 s, against 13.6 s for `rolling-summary` alone. The first two compactions stopped after the cheap steps, at 0 ms. The one request that triggered the summary still waited about 5 seconds, which is why the summarizer should be a small, fast model."
-msgstr ""
+msgstr "该管道的召回率与仅进行剪枝时持平。它带来的优势在于，仅当剪枝不足以满足需求时，才会生成摘要。在此场景下，3次压缩中有1次达到了这一效果：耗时5.2秒，而仅使用 `滚动摘要` 则需13.6秒。 前两次压缩在执行完低成本步骤后即停止，耗时为 0 毫秒。而触发摘要生成的那个请求仍等待了约 5 秒，这就是为什么摘要生成器应采用小型、快速的模型。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The order matches the research. On SWE-bench, https://arxiv.org/abs/2508.21433[JetBrains researchers] found that hiding old tool outputs solved as many issues as LLM summarization, and both cost about half as much as sending everything."
-msgstr ""
+msgstr "该排序与研究结果一致。在 SWE-bench 数据集上， link:https://arxiv.org/abs/2508.21433[JetBrains 的研究人员发现] ，隐藏旧工具的输出结果所解决的问题数量与大语言模型（LLM）摘要功能相当，且两者的计算成本均约为发送全部数据的一半。"
 
+#. mt: deepl
+#, fuzzy
 msgid "One app, two assistants, two strategies"
-msgstr ""
+msgstr "一个应用，两位助手，两种策略"
 
+#. mt: deepl
+#, fuzzy
 msgid "The default pipeline suits Elena's SRE assistant: long conversations, heavy tool outputs, early rules that must survive. Her team also runs a triage bot that routes alerts to the right team. Its conversations are short, and only the last few messages matter. A summary there would cost seconds for nothing."
-msgstr ""
+msgstr "默认的处理流程非常适合埃琳娜的SRE助手：对话较长、工具输出内容繁多，且早期制定的规则必须保留。她的团队还运行着一个分流机器人，用于将警报转发给相应的团队。该机器人的对话很简短，只有最后几条消息才重要。在这种情况下，生成摘要只会白白浪费几秒钟时间。"
 
+#. mt: deepl
+#, fuzzy
 msgid "_Profiles_ give each AI service its own compaction settings. Annotate the service:"
-msgstr ""
+msgstr "_配置文件为_ 每个 AI 服务提供了专属的压缩设置。请为该服务添加注释："
 
+#. mt: deepl
+#, fuzzy
 msgid "And configure the profile:"
-msgstr ""
+msgstr "然后配置该配置文件："
 
+#. mt: deepl
+#, fuzzy
 msgid "Services without the annotation keep the default profile. A named profile doesn't inherit from it: the properties it doesn't set take their built-in defaults, so set the context window again."
-msgstr ""
+msgstr "未添加注释的服务将保留默认配置文件。命名配置文件不会继承该默认配置文件：未设置的属性将采用其内置默认值，因此请重新设置上下文窗口。"
 
+#. mt: deepl
+#, fuzzy
 msgid "When no built-in strategy fits, write your own. A strategy is a CDI bean implementing `CompactionStrategy`, with an `@Identifier`. It receives the conversation as turns and returns the view. Work on whole turns, so tool calls keep their results, and create summaries or stubs with `CompactionMessages`, so they are never written to the store. Then use the identifier as a profile's strategy or as a pipeline step. The https://docs.quarkiverse.io/quarkus-langchain4j/dev/context-compaction.html[documentation] has a complete example."
-msgstr ""
+msgstr "如果没有现成的策略适合，请自行编写。策略是一个实现了 `CompactionStrategy` 接口并带有 `@Identifier` 注解的 CDI Bean。它接收以回合形式呈现的对话，并返回视图。 请以整个回合为单位进行处理，这样工具调用的结果才能得以保留；同时使用 `CompactionMessages` 创建摘要或占位符，确保它们绝不会被写入存储库。随后，可将该标识符用作配置文件的策略或管道步骤。 link:https://docs.quarkiverse.io/quarkus-langchain4j/dev/context-compaction.html[文档中] 提供了完整的示例。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Which setup is right for your assistant? Don't guess: the evaluation module lets you measure it on your own conversations."
-msgstr ""
+msgstr "哪种配置最适合您的助手？别靠猜测：评估模块可让您根据自己的对话进行测试。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Same savings, different memory"
-msgstr ""
+msgstr "同样的节省，不同的记忆"
 
+#. mt: deepl
+#, fuzzy
 msgid "Start with the trap in our table. `token-window` and `tool-output-pruning` both saved 49%. One answered 4.9 questions out of 9, the other 7. Token savings tell you nothing about what the model still knows. You have to ask it."
-msgstr ""
+msgstr "先从表格中的陷阱开始说起。 `“token-window` ”和 `“tool-output-pruning”` 都节省了49%的令牌数。其中一个在9个问题中回答了4.9个，另一个回答了7个。令牌节省量并不能说明模型还掌握了哪些知识。你必须直接询问它。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The evaluation module does that. It replays a recorded conversation through your profiles, asks questions about it, and grades the answers:"
-msgstr ""
+msgstr "评估模块就是这样工作的。它会通过你的个人资料回放一段录制的对话，就对话内容提出问题，并对答案进行评分："
 
+#. mt: deepl
+#, fuzzy
 msgid "Add `quarkus-langchain4j-testing-evaluation-compaction` with the test scope, then follow three steps."
-msgstr ""
+msgstr "将 `quarkus-langchain4j-testing-evaluation-compaction` 添加到测试范围中，然后按照以下三个步骤操作。"
 
+#. mt: deepl
+#, fuzzy
 msgid "First, record a conversation as JSON lines (into a `.jsonl` file), one message per line:"
-msgstr ""
+msgstr "首先，将对话内容以 JSON 行格式（保存为 `.jsonl` 文件）记录下来，每行一条消息："
 
+#. mt: deepl
+#, fuzzy
 msgid "Second, write recall questions, each with the facts a correct answer must contain. For example, \"Can we restart pods in eu-west-1? Why?\" expects `PCI audit` and `Friday`."
-msgstr ""
+msgstr "其次，编写回忆题，每道题都应列出正确答案必须包含的事实。例如，“我们能在 eu-west-1 中重启 Pod 吗？为什么？”这道题要求考生掌握 `PCI 审计和` `Friday` 相关知识。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Third, annotate a test method:"
-msgstr ""
+msgstr "第三，为测试方法添加注解："
 
+#. mt: deepl
+#, fuzzy
 msgid "Each profile gets every question three ways: with its compacted view, with the full history, and with no history. The default chat model answers; to grade with a different model, mark a `ChatModel` field of the test with `@JudgeModel`. The test fails below `minRecall` or `minSavings`. It also writes a report with a grid like this one (one mark per repeat; `~` is a partial answer):"
-msgstr ""
+msgstr "每个配置文件会以三种方式处理每个问题：使用其压缩视图、使用完整历史记录以及不使用历史记录。 默认使用聊天模型进行答题；若要使用其他模型进行评分，请在测试的 `ChatModel` 字段中添加 `@JudgeModel` 标记。当召回率低于 `minRecall` 或 `节省率低于 minSavings` 时，测试将失败。系统还会生成一份类似下表的报告（每个重复项对应一个分数； `~` 表示部分正确答案）："
 
+#. mt: deepl
+#, fuzzy
 msgid "Question"
-msgstr ""
+msgstr "问题"
 
+#. mt: deepl
+#, fuzzy
 msgid "`pipeline`"
-msgstr ""
+msgstr "`管道`"
 
+#. mt: deepl
+#, fuzzy
 msgid "Who is the incident commander?"
-msgstr ""
+msgstr "谁是现场指挥官？"
 
+#. mt: deepl
+#, fuzzy
 msgid "✗✗✗"
-msgstr ""
+msgstr "✗✗✗"
 
+#. mt: deepl
+#, fuzzy
 msgid "✓✓✓"
-msgstr ""
+msgstr "✓✓✓"
 
+#. mt: deepl
+#, fuzzy
 msgid "Can we restart pods in eu-west-1? Why?"
-msgstr ""
+msgstr "我们能在 eu-west-1 中重启 Pod 吗？为什么？"
 
+#. mt: deepl
+#, fuzzy
 msgid "Which commit introduced the problem?"
-msgstr ""
+msgstr "是哪次提交引入了这个问题？"
 
+#. mt: deepl
+#, fuzzy
 msgid "+~~~+"
-msgstr ""
+msgstr "~~~"
 
+#. mt: deepl
+#, fuzzy
 msgid "Who is on call for the card vault team?"
-msgstr ""
+msgstr "卡库团队目前由谁负责值班？"
 
+#. mt: deepl
+#, fuzzy
 msgid "When you build your test conversation, place facts on purpose: in the first message, only in a tool output, in the middle, at the end. Add timestamps (`ts`) if you use `time-decay`. And size the window so compaction runs several times."
-msgstr ""
+msgstr "在构建测试对话时，请有目的地放置事实信息：放在第一条消息中、仅出现在工具输出中、放在中间，或者放在结尾。如果使用 `时间衰减机制` ，请添加时间戳（ `ts` ）。同时，请调整窗口大小，以便压缩操作能运行多次。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Then watch it in production"
-msgstr ""
+msgstr "然后在生产环境中查看它"
 
+#. mt: deepl
+#, fuzzy
 msgid "The evaluation tells you which strategy to pick. In production, you also want to know what it costs your users. Each compaction fires a `CompactionReport` CDI event with tokens before and after, the duration, notes, and two flags: `degraded` (the summarizer failed, the turns were kept) and `fallback` (a strategy failed, `token-window` took over). Our test collected latencies with an observer. In production, send them to Micrometer:"
-msgstr ""
+msgstr "评估结果会告诉你该选择哪种策略。在生产环境中，你还需要了解这会给用户带来什么成本。 每次压缩操作都会触发一个 `CompactionReport` CDI 事件，其中包含压缩前后的令牌、持续时间、备注以及两个标志： `degraded` （摘要器失败，但保留了轮次）和 `fallback` （策略失败， `令牌窗口` 接管）。我们的测试通过观察者收集了延迟数据。在生产环境中，请将这些数据发送至 Micrometer："
 
+#. mt: deepl
+#, fuzzy
 msgid "A summary can add seconds to a request. Watch this timer."
-msgstr ""
+msgstr "一次汇总可能会使请求时间增加几秒。请注意这个计时器。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Alert on `degraded` and `fallback`."
-msgstr ""
+msgstr "关于 `性能下降` 和 `备用方案` 的警报。"
 
+#. mt: deepl
+#, fuzzy
 msgid "The event is delivered synchronously, so keep observers fast. To see what a conversation looked like to the model, the `CompactionInspector` bean returns the history and the view side by side, and the Dev UI lists the available strategies."
-msgstr ""
+msgstr "该事件以同步方式传递，因此请确保观察者响应迅速。为了查看模型眼中的对话情况 `，CompactionInspector` Bean 会将历史记录和视图并排显示，而开发人员界面 (Dev UI) 则列出了可用的策略。"
 
+#. mt: deepl
+#, fuzzy
 msgid "One last setting: the history is kept forever by default. Bound it with `retention.max-messages` or `retention.max-age`."
-msgstr ""
+msgstr "最后一个设置：默认情况下，历史记录会永久保存。请通过 `retention.max-messages` 或 `retention.max-age` 对其进行限制。"
 
+#. mt: deepl
+#, fuzzy
 msgid "It&#8217;s experimental. Break it."
-msgstr ""
+msgstr "这只是个实验。尽管去搞砸它吧。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Two limits we haven't mentioned yet. Message ages live in memory, so after a restart `time-decay` and `max-age` treat stored messages as recent. And token counts are estimates (about 4 characters per token) unless you provide a `TokenCountEstimator` bean."
-msgstr ""
+msgstr "还有两个限制我们尚未提及。消息的存留时间存储在内存中，因此重启后， `time-decay` 和 `max-age` 会将存储的消息视为最新消息。此外，令牌计数仅为估计值（每个令牌约 4 个字符），除非您提供一个 `TokenCountEstimator` Bean。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Elena's assistant forgot the incident commander because its memory threw away the start of the conversation. With compaction, the start stays in the history, and you can measure what reaches the model."
-msgstr ""
+msgstr "埃琳娜的助手忘记了现场指挥官，因为它的内存删除了对话的开头部分。通过数据压缩，对话开头会保留在历史记录中，这样你就可以衡量哪些信息被传入了模型。"
 
+#. mt: deepl
+#, fuzzy
 msgid "Every number in this post comes from one conversation. Yours will differ: your tools, your conversations, and what your users can't afford to lose. So, your turn. Record your longest conversation, write the questions that matter to you, and evaluate the default pipeline against the other strategies and your own steps. When a default turns out wrong for you, open an https://github.com/quarkiverse/quarkus-langchain4j/issues[issue]: that's what an experimental extension is for."
-msgstr ""
+msgstr "本文中的每一个数字都源自一次对话。你的情况会有所不同：你使用的工具、进行的对话，以及你的用户无法承受的损失。 那么，轮到你了。记录下你最长的一次对话，写下对你而言重要的问题，并将默认流程与其他策略以及你自己的步骤进行对比评估。当发现默认流程对你来说不合适时，请提交一个 link:https://github.com/quarkiverse/quarkus-langchain4j/issues[问题] ：这正是实验性扩展的功能所在。"
